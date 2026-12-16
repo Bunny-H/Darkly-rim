@@ -25,6 +25,7 @@
 
 #include <KDecoration3/DecoratedWindow>
 #include <KDecoration3/Decoration>
+#include <KDecoration3/DecorationButton>
 #include <KDecoration3/DecorationSettings>
 
 #include <QPainterPath>
@@ -101,6 +102,9 @@ public:
 
     inline bool outlinesEnabled() const;
 
+    //* notify decoration when a titlebar button hover state changes
+    void setHoveredButton(KDecoration3::DecorationButtonType type, bool hovered);
+
     std::shared_ptr<QPainterPath> titleBarPath()
     {
         return m_titleBarPath;
@@ -132,6 +136,13 @@ private:
     void paintTitleBar(QPainter *painter, const QRectF &repaintRegion);
     void createShadow();
     void setScaledCornerRadius();
+    QColor baseOutlineColor() const;
+    QColor hoverOutlineColor(KDecoration3::DecorationButtonType type) const;
+#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
+    KDecoration3::BorderRadius outlineRadius() const;
+#endif
+    void updateBorderOutline();
+    void animateBorderOutline();
 
     //*@name border size
     //@{
@@ -151,6 +162,17 @@ private:
 
     //* active state change opacity
     qreal m_opacity = 0;
+
+    //* hover button outline animation
+    QVariantAnimation *m_hoverOutlineAnimation;
+    KDecoration3::DecorationButtonType m_hoveredButtonType = KDecoration3::DecorationButtonType::Custom;
+    QColor m_outlineStartColor;
+    QColor m_outlineTargetColor;
+    QColor m_outlineCurrentColor;
+    qreal m_outlineStartThickness = 0.0;
+    qreal m_outlineTargetThickness = 0.0;
+    qreal m_outlineCurrentThickness = 0.0;
+    bool m_outlineStateInitialized = false;
 
     //* Rectangular area of titlebar without clipped corners
     QRectF m_titleRect;

@@ -67,6 +67,33 @@ ConfigWidget::ConfigWidget(QObject *parent, const KPluginMetaData &data, const Q
     connect(m_ui.shadowStrength, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
     connect(m_ui.shadowColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
 
+    // track outline changes
+    connect(m_ui.outlineEnabled, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
+    connect(m_ui.outlineOpacity, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
+    connect(m_ui.outlineThickness, SIGNAL(valueChanged(double)), SLOT(updateChanged()));
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
+    connect(m_ui.hoverOutlineOpacity, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
+    connect(m_ui.hoverOutlineThickness, SIGNAL(valueChanged(double)), SLOT(updateChanged()));
+    connect(m_ui.hoverCloseOutlineColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.hoverMaximizeOutlineColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.hoverMinimizeOutlineColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+
+    connect(m_ui.outlineEnabled, &QAbstractButton::toggled, m_ui.outlineOpacityLabel, &QWidget::setEnabled);
+    connect(m_ui.outlineEnabled, &QAbstractButton::toggled, m_ui.outlineOpacity, &QWidget::setEnabled);
+    connect(m_ui.outlineEnabled, &QAbstractButton::toggled, m_ui.outlineThicknessLabel, &QWidget::setEnabled);
+    connect(m_ui.outlineEnabled, &QAbstractButton::toggled, m_ui.outlineThickness, &QWidget::setEnabled);
+
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverOutlineOpacityLabel, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverOutlineOpacity, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverOutlineThicknessLabel, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverOutlineThickness, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverCloseOutlineColorLabel, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverCloseOutlineColor, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverMaximizeOutlineColorLabel, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverMaximizeOutlineColor, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverMinimizeOutlineColorLabel, &QWidget::setEnabled);
+    connect(m_ui.hoverOutlineEnabled, &QAbstractButton::toggled, m_ui.hoverMinimizeOutlineColor, &QWidget::setEnabled);
+
     // track exception changes
     connect(m_ui.exceptions, &ExceptionListWidget::changed, this, &ConfigWidget::updateChanged);
 }
@@ -108,6 +135,37 @@ void ConfigWidget::load()
     m_ui.shadowStrength->setValue(qRound(qreal(m_internalSettings->shadowStrength() * 100) / 255));
     m_ui.shadowColor->setColor(m_internalSettings->shadowColor());
 
+    // load outline
+#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
+    m_ui.outlineEnabled->setChecked(m_internalSettings->outlineEnabled());
+    m_ui.outlineOpacity->setValue(m_internalSettings->outlineOpacity());
+    m_ui.outlineThickness->setValue(m_internalSettings->outlineThickness());
+    m_ui.hoverOutlineEnabled->setChecked(m_internalSettings->hoverOutlineEnabled());
+    m_ui.hoverOutlineOpacity->setValue(m_internalSettings->hoverOutlineOpacity());
+    m_ui.hoverOutlineThickness->setValue(m_internalSettings->hoverOutlineThickness());
+    m_ui.hoverCloseOutlineColor->setColor(m_internalSettings->hoverCloseOutlineColor());
+    m_ui.hoverMaximizeOutlineColor->setColor(m_internalSettings->hoverMaximizeOutlineColor());
+    m_ui.hoverMinimizeOutlineColor->setColor(m_internalSettings->hoverMinimizeOutlineColor());
+    const bool baseOutlineOn = m_ui.outlineEnabled->isChecked();
+    m_ui.outlineOpacityLabel->setEnabled(baseOutlineOn);
+    m_ui.outlineOpacity->setEnabled(baseOutlineOn);
+    m_ui.outlineThicknessLabel->setEnabled(baseOutlineOn);
+    m_ui.outlineThickness->setEnabled(baseOutlineOn);
+    const bool hoverOutlineOn = m_ui.hoverOutlineEnabled->isChecked();
+    m_ui.hoverOutlineOpacityLabel->setEnabled(hoverOutlineOn);
+    m_ui.hoverOutlineOpacity->setEnabled(hoverOutlineOn);
+    m_ui.hoverOutlineThicknessLabel->setEnabled(hoverOutlineOn);
+    m_ui.hoverOutlineThickness->setEnabled(hoverOutlineOn);
+    m_ui.hoverCloseOutlineColorLabel->setEnabled(hoverOutlineOn);
+    m_ui.hoverCloseOutlineColor->setEnabled(hoverOutlineOn);
+    m_ui.hoverMaximizeOutlineColorLabel->setEnabled(hoverOutlineOn);
+    m_ui.hoverMaximizeOutlineColor->setEnabled(hoverOutlineOn);
+    m_ui.hoverMinimizeOutlineColorLabel->setEnabled(hoverOutlineOn);
+    m_ui.hoverMinimizeOutlineColor->setEnabled(hoverOutlineOn);
+#else
+    m_ui.tab_outline->setEnabled(false);
+#endif
+
     // load exceptions
     ExceptionList exceptions;
     exceptions.readConfig(m_configuration);
@@ -141,6 +199,16 @@ void ConfigWidget::save()
     m_internalSettings->setShadowSize(m_ui.shadowSize->currentIndex());
     m_internalSettings->setShadowStrength(qRound(qreal(m_ui.shadowStrength->value() * 255) / 100));
     m_internalSettings->setShadowColor(m_ui.shadowColor->color());
+
+    m_internalSettings->setOutlineEnabled(m_ui.outlineEnabled->isChecked());
+    m_internalSettings->setOutlineOpacity(m_ui.outlineOpacity->value());
+    m_internalSettings->setOutlineThickness(m_ui.outlineThickness->value());
+    m_internalSettings->setHoverOutlineEnabled(m_ui.hoverOutlineEnabled->isChecked());
+    m_internalSettings->setHoverOutlineOpacity(m_ui.hoverOutlineOpacity->value());
+    m_internalSettings->setHoverOutlineThickness(m_ui.hoverOutlineThickness->value());
+    m_internalSettings->setHoverCloseOutlineColor(m_ui.hoverCloseOutlineColor->color());
+    m_internalSettings->setHoverMaximizeOutlineColor(m_ui.hoverMaximizeOutlineColor->color());
+    m_internalSettings->setHoverMinimizeOutlineColor(m_ui.hoverMinimizeOutlineColor->color());
 
     // save configuration
     m_internalSettings->save();
@@ -192,6 +260,16 @@ void ConfigWidget::defaults()
     m_ui.shadowSize->setCurrentIndex(m_internalSettings->shadowSize());
     m_ui.shadowStrength->setValue(qRound(qreal(m_internalSettings->shadowStrength() * 100) / 255));
     m_ui.shadowColor->setColor(m_internalSettings->shadowColor());
+
+    m_ui.outlineEnabled->setChecked(m_internalSettings->outlineEnabled());
+    m_ui.outlineOpacity->setValue(m_internalSettings->outlineOpacity());
+    m_ui.outlineThickness->setValue(m_internalSettings->outlineThickness());
+    m_ui.hoverOutlineEnabled->setChecked(m_internalSettings->hoverOutlineEnabled());
+    m_ui.hoverOutlineOpacity->setValue(m_internalSettings->hoverOutlineOpacity());
+    m_ui.hoverOutlineThickness->setValue(m_internalSettings->hoverOutlineThickness());
+    m_ui.hoverCloseOutlineColor->setColor(m_internalSettings->hoverCloseOutlineColor());
+    m_ui.hoverMaximizeOutlineColor->setColor(m_internalSettings->hoverMaximizeOutlineColor());
+    m_ui.hoverMinimizeOutlineColor->setColor(m_internalSettings->hoverMinimizeOutlineColor());
 }
 
 //_______________________________________________
@@ -241,6 +319,26 @@ void ConfigWidget::updateChanged()
     else if (qRound(qreal(m_ui.shadowStrength->value() * 255) / 100) != m_internalSettings->shadowStrength())
         modified = true;
     else if (m_ui.shadowColor->color() != m_internalSettings->shadowColor())
+        modified = true;
+
+    // outline
+    else if (m_ui.outlineEnabled->isChecked() != m_internalSettings->outlineEnabled())
+        modified = true;
+    else if (m_ui.outlineOpacity->value() != m_internalSettings->outlineOpacity())
+        modified = true;
+    else if (!qFuzzyCompare(m_ui.outlineThickness->value() + 1.0, m_internalSettings->outlineThickness() + 1.0))
+        modified = true;
+    else if (m_ui.hoverOutlineEnabled->isChecked() != m_internalSettings->hoverOutlineEnabled())
+        modified = true;
+    else if (m_ui.hoverOutlineOpacity->value() != m_internalSettings->hoverOutlineOpacity())
+        modified = true;
+    else if (!qFuzzyCompare(m_ui.hoverOutlineThickness->value() + 1.0, m_internalSettings->hoverOutlineThickness() + 1.0))
+        modified = true;
+    else if (m_ui.hoverCloseOutlineColor->color() != m_internalSettings->hoverCloseOutlineColor())
+        modified = true;
+    else if (m_ui.hoverMaximizeOutlineColor->color() != m_internalSettings->hoverMaximizeOutlineColor())
+        modified = true;
+    else if (m_ui.hoverMinimizeOutlineColor->color() != m_internalSettings->hoverMinimizeOutlineColor())
         modified = true;
 
     // exceptions

@@ -243,3 +243,33 @@ msgstr "강도(&S)："
 
 msgid "Traffic lights"
 msgstr "신호등"
+
+msgid "Outline"
+msgstr "윤곽선"
+
+msgid "Draw subtle window outline"
+msgstr "은은한 창 윤곽선 그리기"
+
+msgid "Base outline opacity:"
+msgstr "기본 윤곽선 불투명도:"
+
+msgid "Base outline thickness:"
+msgstr "기본 윤곽선 두께:"
+
+msgid "Colorize window outline when hovering titlebar buttons"
+msgstr "제목 표시줄 단추에 마우스를 올릴 때 창 윤곽선 색상 변경"
+
+msgid "Hover outline opacity:"
+msgstr "마우스 올림 윤곽선 불투명도:"
+
+msgid "Hover outline thickness:"
+msgstr "마우스 올림 윤곽선 두께:"
+
+msgid "Close button (X) color:"
+msgstr "닫기 단추 (X) 색상:"
+
+msgid "Maximize button color:"
+msgstr "최대화 단추 색상:"
+
+msgid "Minimize button color:"
+msgstr "최소화 단추 색상:"

@@ -243,3 +243,33 @@ msgstr "Stärke(&S):"
 
 msgid "Traffic lights"
 msgstr "Ampelschaltflächen"
+
+msgid "Outline"
+msgstr "Umriss"
+
+msgid "Draw subtle window outline"
+msgstr "Dezenten Fensterumriss zeichnen"
+
+msgid "Base outline opacity:"
+msgstr "Standard-Umrissdeckkraft:"
+
+msgid "Base outline thickness:"
+msgstr "Standard-Umrissstärke:"
+
+msgid "Colorize window outline when hovering titlebar buttons"
+msgstr "Fensterumriss beim Überfahren von Titelleistenknöpfen einfärben"
+
+msgid "Hover outline opacity:"
+msgstr "Umrissdeckkraft beim Überfahren:"
+
+msgid "Hover outline thickness:"
+msgstr "Umrissstärke beim Überfahren:"
+
+msgid "Close button (X) color:"
+msgstr "Farbe für Schließen-Knopf (X):"
+
+msgid "Maximize button color:"
+msgstr "Farbe für Maximieren-Knopf:"
+
+msgid "Minimize button color:"
+msgstr "Farbe für Minimieren-Knopf:"

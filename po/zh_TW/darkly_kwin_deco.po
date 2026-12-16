@@ -243,3 +243,33 @@ msgstr "強度(&S)："
 
 msgid "Traffic lights"
 msgstr "紅綠燈"
+
+msgid "Outline"
+msgstr "輪廓"
+
+msgid "Draw subtle window outline"
+msgstr "繪製細緻視窗輪廓"
+
+msgid "Base outline opacity:"
+msgstr "基礎輪廓不透明度："
+
+msgid "Base outline thickness:"
+msgstr "基礎輪廓粗細："
+
+msgid "Colorize window outline when hovering titlebar buttons"
+msgstr "游標停留在標題列按鈕時為視窗輪廓著色"
+
+msgid "Hover outline opacity:"
+msgstr "停留輪廓不透明度："
+
+msgid "Hover outline thickness:"
+msgstr "停留輪廓粗細："
+
+msgid "Close button (X) color:"
+msgstr "關閉按鈕 (X) 顏色："
+
+msgid "Maximize button color:"
+msgstr "最大化按鈕顏色："
+
+msgid "Minimize button color:"
+msgstr "最小化按鈕顏色："

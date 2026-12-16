@@ -521,7 +521,12 @@ void Button::reconfigure()
 void Button::updateAnimationState(bool hovered)
 {
     auto d = qobject_cast<Decoration *>(decoration());
-    if (!(d && d->internalSettings()->animationsEnabled()))
+    if (!d)
+        return;
+
+    d->setHoveredButton(type(), hovered);
+
+    if (!d->internalSettings()->animationsEnabled())
         return;
 
     m_animation->setDirection(hovered ? QAbstractAnimation::Forward : QAbstractAnimation::Backward);

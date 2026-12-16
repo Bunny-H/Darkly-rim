@@ -166,7 +166,47 @@
     </entry>
 
     <entry name="OutlineEnabled" type = "Bool">
-      <default>false</default>
+      <default>true</default>
+    </entry>
+
+    <entry name="OutlineOpacity" type = "Int">
+      <default>20</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+
+    <entry name="OutlineThickness" type = "Double">
+      <default>1.0</default>
+      <min>0.5</min>
+      <max>4.0</max>
+    </entry>
+
+    <entry name="HoverOutlineEnabled" type = "Bool">
+      <default>true</default>
+    </entry>
+
+    <entry name="HoverOutlineOpacity" type = "Int">
+      <default>90</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+
+    <entry name="HoverOutlineThickness" type = "Double">
+      <default>2.0</default>
+      <min>0.5</min>
+      <max>6.0</max>
+    </entry>
+
+    <entry name="HoverCloseOutlineColor" type = "Color">
+      <default>242, 85, 90</default>
+    </entry>
+
+    <entry name="HoverMaximizeOutlineColor" type = "Color">
+      <default>245, 197, 66</default>
+    </entry>
+
+    <entry name="HoverMinimizeOutlineColor" type = "Color">
+      <default>78, 168, 255</default>
     </entry>
 
     <entry name="RoundedCorners" type = "Bool">

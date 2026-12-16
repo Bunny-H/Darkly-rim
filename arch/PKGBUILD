@@ -1,0 +1,48 @@
+# Maintainer: Bunny-H
+
+pkgname=darkly-rim-git
+pkgver=0.5.49.r2955.g4f9dbbfe
+pkgrel=1
+pkgdesc="Personal fork of Darkly with customizable hover-colored window outlines"
+arch=('x86_64')
+url="https://github.com/Bunny-H/Darkly-rim"
+license=('GPL-2.0-or-later')
+depends=(
+    'kdecoration'
+    'qt6-declarative'
+    'kcoreaddons'
+    'kcmutils'
+    'kcolorscheme'
+    'kconfig'
+    'kguiaddons'
+    'kiconthemes'
+    'kwindowsystem'
+    'frameworkintegration'
+    'libplasma'
+)
+makedepends=('cmake' 'extra-cmake-modules' 'git')
+provides=('darkly')
+conflicts=('darkly' 'darkly-bin' 'darkly-git')
+
+pkgver() {
+    cd "$startdir/.."
+    local ver
+    ver=$(tr -d '[:space:]' < VERSION)
+    printf "%s.r%s.g%s" "$ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    cmake -B "$srcdir/build" -S "$startdir/.." \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_QT6=ON \
+        -DBUILD_QT5=OFF \
+        -DBUILD_TESTING=OFF \
+        -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+        -Wno-dev
+    cmake --build "$srcdir/build" -j"$(nproc)"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

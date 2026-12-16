@@ -243,3 +243,33 @@ msgstr "Force(&S) :"
 
 msgid "Traffic lights"
 msgstr "Feux tricolores"
+
+msgid "Outline"
+msgstr "Contour"
+
+msgid "Draw subtle window outline"
+msgstr "Dessiner un contour discret autour des fenêtres"
+
+msgid "Base outline opacity:"
+msgstr "Opacité du contour de base :"
+
+msgid "Base outline thickness:"
+msgstr "Épaisseur du contour de base :"
+
+msgid "Colorize window outline when hovering titlebar buttons"
+msgstr "Colorer le contour de la fenêtre au survol des boutons de la barre de titre"
+
+msgid "Hover outline opacity:"
+msgstr "Opacité du contour au survol :"
+
+msgid "Hover outline thickness:"
+msgstr "Épaisseur du contour au survol :"
+
+msgid "Close button (X) color:"
+msgstr "Couleur du bouton Fermer (X) :"
+
+msgid "Maximize button color:"
+msgstr "Couleur du bouton Maximiser :"
+
+msgid "Minimize button color:"
+msgstr "Couleur du bouton Minimiser :"

@@ -126,6 +126,15 @@ inline CompositeShadowParams lookupShadowParams(int size)
         return s_shadowParams[3];
     }
 }
+
+QColor lerpColor(const QColor &from, const QColor &to, qreal t)
+{
+    const qreal clamped = qBound<qreal>(0.0, t, 1.0);
+    return QColor::fromRgbF(from.redF() + (to.redF() - from.redF()) * clamped,
+                            from.greenF() + (to.greenF() - from.greenF()) * clamped,
+                            from.blueF() + (to.blueF() - from.blueF()) * clamped,
+                            from.alphaF() + (to.alphaF() - from.alphaF()) * clamped);
+}
 }
 
 namespace Darkly
@@ -145,6 +154,7 @@ static std::shared_ptr<KDecoration3::DecorationShadow> g_sShadow;
 Decoration::Decoration(QObject *parent, const QVariantList &args)
     : KDecoration3::Decoration(parent, args)
     , m_animation(new QVariantAnimation(this))
+    , m_hoverOutlineAnimation(new QVariantAnimation(this))
 {
     g_sDecoCount++;
 }
@@ -234,6 +244,22 @@ bool Decoration::init()
     m_animation->setEasingCurve(QEasingCurve::InOutQuad);
     connect(m_animation, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
         setOpacity(value.toReal());
+    });
+
+    // hover button outline animation
+    m_hoverOutlineAnimation->setStartValue(0.0);
+    m_hoverOutlineAnimation->setEndValue(1.0);
+    m_hoverOutlineAnimation->setEasingCurve(QEasingCurve::InOutQuad);
+    connect(m_hoverOutlineAnimation, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        const qreal progress = value.toReal();
+        m_outlineCurrentColor = lerpColor(m_outlineStartColor, m_outlineTargetColor, progress);
+        m_outlineCurrentThickness = m_outlineStartThickness + (m_outlineTargetThickness - m_outlineStartThickness) * progress;
+        updateBorderOutline();
+    });
+    connect(m_hoverOutlineAnimation, &QVariantAnimation::finished, this, [this]() {
+        m_outlineCurrentColor = m_outlineTargetColor;
+        m_outlineCurrentThickness = m_outlineTargetThickness;
+        updateBorderOutline();
     });
 
     reconfigure();
@@ -515,6 +541,8 @@ void Decoration::reconfigure()
 
     // animation
     m_animation->setDuration(m_internalSettings->animationsDuration());
+    m_hoverOutlineAnimation->setDuration(m_internalSettings->animationsDuration());
+    m_outlineStateInitialized = false;
 
     // borders
     recalculateBorders();
@@ -566,37 +594,7 @@ if (m_internalSettings->floatingTitlebar()){
 #if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
     setBorderRadius(KDecoration3::BorderRadius(topLeftRadius, topRightRadius, bottomRightRadius, bottomLeftRadius));
 #endif
-
-    if (isMaximized() || !outlinesEnabled()) {
-#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        setBorderOutline(KDecoration3::BorderOutline()); // no outline
-#endif
-    } else {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) && KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        const auto color = KColorUtils::mix(
-            window()->color(window()->isActive() ? ColorGroup::Active : ColorGroup::Inactive,
-                            ColorRole::Frame),
-                            window()->palette().text().color(),
-                                            KColorScheme::frameContrast()
-        );
-#else
-        KColorUtils::mix(window()->color(window()->isActive() ? ColorGroup::Active : ColorGroup::Inactive, ColorRole::Frame),
-                         window()->palette().text().color(),
-                         0.2);
-#endif
-
-#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        const qreal thickness = std::max(KDecoration3::pixelSize(window()->scale()),
-                                         KDecoration3::snapToPixelGrid(1, window()->scale()));
-#endif
-#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        const KDecoration3::BorderRadius outlineRadius(
-            topLeftRadius, topRightRadius, bottomRightRadius, bottomLeftRadius
-        );
-
-        setBorderOutline(KDecoration3::BorderOutline(thickness, color, outlineRadius));
-#endif
-    }
+    animateBorderOutline();
 } else {
     setBorders(bordersFor(window()->nextScale()));
 
@@ -635,41 +633,196 @@ if (m_internalSettings->floatingTitlebar()){
 #if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
     setBorderRadius(KDecoration3::BorderRadius(0, 0, bottomRightRadius, bottomLeftRadius));
 #endif
-    if (isMaximized() || !outlinesEnabled()) {
-#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        setBorderOutline(KDecoration3::BorderOutline());
-#endif
-    } else {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) && KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        const auto color = KColorUtils::mix(window()->color(window()->isActive() ? ColorGroup::Active : ColorGroup::Inactive, ColorRole::Frame),
-                                            window()->palette().text().color(),
-                                            KColorScheme::frameContrast());
-#else
-        KColorUtils::mix(window()->color(window()->isActive() ? ColorGroup::Active : ColorGroup::Inactive, ColorRole::Frame),
-                         window()->palette().text().color(),
-                         0.2);
-#endif
+    animateBorderOutline();
+}
+}
 
-#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        const qreal thickness = std::max(KDecoration3::pixelSize(window()->scale()), KDecoration3::snapToPixelGrid(1, window()->scale()));
-
-        qreal bottomLeftRadius = 0;
-        qreal bottomRightRadius = 0;
-
-        if (!hasNoBorders() || m_internalSettings->roundedCorners()) {
-            bottomLeftRadius = m_scaledCornerRadius;
-            bottomRightRadius = m_scaledCornerRadius;
-        }
-#endif
-
-#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
-        const auto radius = KDecoration3::BorderRadius(m_scaledCornerRadius, m_scaledCornerRadius, bottomRightRadius, bottomLeftRadius);
-        setBorderOutline(KDecoration3::BorderOutline(thickness, color, radius));
-#endif
+//________________________________________________________________
+QColor Decoration::baseOutlineColor() const
+{
+    if (!m_internalSettings || !outlinesEnabled()) {
+        return Qt::transparent;
     }
-}
+
+    auto c = window();
+    QColor color = c->palette().text().color();
+    const qreal baseAlpha = qBound<qreal>(0.0, m_internalSettings->outlineOpacity() / 100.0, 1.0);
+    const qreal activeFactor = (c->isActive() || m_internalSettings->matchInactiveTitleBar()) ? 1.0 : 0.6;
+    color.setAlphaF(baseAlpha * activeFactor);
+    return color;
 }
 
+//________________________________________________________________
+QColor Decoration::hoverOutlineColor(KDecoration3::DecorationButtonType type) const
+{
+    if (!m_internalSettings || !m_internalSettings->hoverOutlineEnabled()) {
+        return QColor();
+    }
+
+    QColor color;
+    switch (type) {
+    case KDecoration3::DecorationButtonType::Close:
+        color = m_internalSettings->hoverCloseOutlineColor();
+        break;
+    case KDecoration3::DecorationButtonType::Maximize:
+        color = m_internalSettings->hoverMaximizeOutlineColor();
+        break;
+    case KDecoration3::DecorationButtonType::Minimize:
+        color = m_internalSettings->hoverMinimizeOutlineColor();
+        break;
+    default:
+        return QColor();
+    }
+
+    if (!color.isValid()) {
+        return QColor();
+    }
+
+    color.setAlphaF(qBound<qreal>(0.0, m_internalSettings->hoverOutlineOpacity() / 100.0, 1.0));
+    return color;
+}
+
+//________________________________________________________________
+void Decoration::setHoveredButton(KDecoration3::DecorationButtonType type, bool hovered)
+{
+    if (type != KDecoration3::DecorationButtonType::Close && type != KDecoration3::DecorationButtonType::Maximize
+        && type != KDecoration3::DecorationButtonType::Minimize) {
+        return;
+    }
+
+    if (hovered) {
+        if (m_hoveredButtonType == type) {
+            return;
+        }
+        m_hoveredButtonType = type;
+    } else {
+        if (m_hoveredButtonType != type) {
+            return;
+        }
+        m_hoveredButtonType = KDecoration3::DecorationButtonType::Custom;
+    }
+
+    animateBorderOutline();
+}
+
+#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
+//________________________________________________________________
+KDecoration3::BorderRadius Decoration::outlineRadius() const
+{
+    if (m_internalSettings->floatingTitlebar()) {
+        qreal topLeft = 0;
+        qreal topRight = 0;
+        qreal bottomLeft = 0;
+        qreal bottomRight = 0;
+        if (m_internalSettings->roundedCorners()) {
+            if (!isTopEdge()) {
+                topLeft = isLeftEdge() ? 0 : m_scaledCornerRadius;
+                topRight = isRightEdge() ? 0 : m_scaledCornerRadius;
+            }
+            if (!isBottomEdge()) {
+                bottomLeft = isLeftEdge() ? 0 : m_scaledCornerRadius;
+                bottomRight = isRightEdge() ? 0 : m_scaledCornerRadius;
+            }
+        }
+        return KDecoration3::BorderRadius(topLeft, topRight, bottomRight, bottomLeft);
+    }
+
+    const qreal topLeft = (isTopEdge() || isLeftEdge()) ? 0 : m_scaledCornerRadius;
+    const qreal topRight = (isTopEdge() || isRightEdge()) ? 0 : m_scaledCornerRadius;
+    qreal bottomLeft = 0;
+    qreal bottomRight = 0;
+    if (!hasNoBorders() || m_internalSettings->roundedCorners()) {
+        if (!isBottomEdge()) {
+            bottomLeft = isLeftEdge() ? 0 : m_scaledCornerRadius;
+            bottomRight = isRightEdge() ? 0 : m_scaledCornerRadius;
+        }
+    }
+    return KDecoration3::BorderRadius(topLeft, topRight, bottomRight, bottomLeft);
+}
+#endif
+
+//________________________________________________________________
+void Decoration::animateBorderOutline()
+{
+#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
+    if (!m_internalSettings) {
+        return;
+    }
+
+    const QColor hoverColor = hoverOutlineColor(m_hoveredButtonType);
+    const bool hoveringColorized = hoverColor.isValid();
+
+    QColor targetColor;
+    qreal targetThickness = 0.0;
+
+    if (hoveringColorized) {
+        targetColor = hoverColor;
+        targetThickness = m_internalSettings->hoverOutlineThickness();
+    } else if (outlinesEnabled()) {
+        targetColor = baseOutlineColor();
+        targetThickness = m_internalSettings->outlineThickness();
+    } else {
+        targetColor = m_outlineStateInitialized
+            ? QColor::fromRgbF(m_outlineCurrentColor.redF(), m_outlineCurrentColor.greenF(), m_outlineCurrentColor.blueF(), 0.0)
+            : Qt::transparent;
+        targetThickness = 0.0;
+    }
+
+    if (!m_outlineStateInitialized || !m_internalSettings->animationsEnabled() || isMaximized()) {
+        m_hoverOutlineAnimation->stop();
+        m_outlineStartColor = targetColor;
+        m_outlineTargetColor = targetColor;
+        m_outlineCurrentColor = targetColor;
+        m_outlineStartThickness = targetThickness;
+        m_outlineTargetThickness = targetThickness;
+        m_outlineCurrentThickness = targetThickness;
+        m_outlineStateInitialized = true;
+        updateBorderOutline();
+        return;
+    }
+
+    if (targetColor == m_outlineTargetColor && qFuzzyCompare(targetThickness + 1.0, m_outlineTargetThickness + 1.0)) {
+        updateBorderOutline();
+        return;
+    }
+
+    if (m_outlineCurrentColor.alpha() == 0 && targetColor.alpha() > 0) {
+        m_outlineStartColor = QColor::fromRgbF(targetColor.redF(), targetColor.greenF(), targetColor.blueF(), 0.0);
+        m_outlineStartThickness = targetThickness;
+    } else {
+        m_outlineStartColor = m_outlineCurrentColor;
+        m_outlineStartThickness = m_outlineCurrentThickness;
+    }
+
+    if (targetColor.alpha() == 0 && m_outlineCurrentColor.alpha() > 0) {
+        m_outlineTargetColor = QColor::fromRgbF(m_outlineStartColor.redF(), m_outlineStartColor.greenF(), m_outlineStartColor.blueF(), 0.0);
+        m_outlineTargetThickness = m_outlineStartThickness;
+    } else {
+        m_outlineTargetColor = targetColor;
+        m_outlineTargetThickness = targetThickness;
+    }
+
+    m_hoverOutlineAnimation->stop();
+    m_hoverOutlineAnimation->setDuration(m_internalSettings->animationsDuration());
+    m_hoverOutlineAnimation->setDirection(QAbstractAnimation::Forward);
+    m_hoverOutlineAnimation->start();
+#endif
+}
+
+//________________________________________________________________
+void Decoration::updateBorderOutline()
+{
+#if KDECORATION_VERSION >= KDECORATION_VERSION_CHECK(6, 6, 0)
+    if (!m_internalSettings || isMaximized() || m_outlineCurrentColor.alpha() == 0 || m_outlineCurrentThickness <= 0.0) {
+        setBorderOutline(KDecoration3::BorderOutline());
+        return;
+    }
+
+    const qreal minThickness = KDecoration3::pixelSize(window()->scale());
+    const qreal thickness = std::max(minThickness, m_outlineCurrentThickness);
+    setBorderOutline(KDecoration3::BorderOutline(thickness, m_outlineCurrentColor, outlineRadius()));
+#endif
+}
 
 //________________________________________________________________
 void Decoration::createButtons()

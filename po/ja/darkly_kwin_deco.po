@@ -243,3 +243,33 @@ msgstr "強さ(&S)："
 
 msgid "Traffic lights"
 msgstr "トラフィックライト"
+
+msgid "Outline"
+msgstr "アウトライン"
+
+msgid "Draw subtle window outline"
+msgstr "繊細なウィンドウのアウトラインを描画する"
+
+msgid "Base outline opacity:"
+msgstr "基本アウトラインの不透明度:"
+
+msgid "Base outline thickness:"
+msgstr "基本アウトラインの太さ:"
+
+msgid "Colorize window outline when hovering titlebar buttons"
+msgstr "タイトルバーのボタンにホバーしたときにアウトラインを着色する"
+
+msgid "Hover outline opacity:"
+msgstr "ホバー時のアウトライン不透明度:"
+
+msgid "Hover outline thickness:"
+msgstr "ホバー時のアウトラインの太さ:"
+
+msgid "Close button (X) color:"
+msgstr "閉じるボタン (X) の色:"
+
+msgid "Maximize button color:"
+msgstr "最大化ボタンの色:"
+
+msgid "Minimize button color:"
+msgstr "最小化ボタンの色:"

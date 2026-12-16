@@ -1,3 +1,5 @@
+> **Note:** This is **Darkly-rim**, a personal fork of [Bali10050/darkly](https://github.com/Bali10050/darkly) adding a subtle customizable window outline that smoothly changes color when hovering over the Close, Maximize, and Minimize titlebar buttons (inspired by Klassy).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c768e2b8-692f-4179-ab01-5a7197e3cc8a">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5c17d5b2-910c-486b-890b-3cf63801d490">
