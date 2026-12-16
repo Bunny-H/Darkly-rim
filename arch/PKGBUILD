@@ -23,6 +23,7 @@ depends=(
 makedepends=('cmake' 'extra-cmake-modules' 'git')
 provides=('darkly')
 conflicts=('darkly' 'darkly-bin' 'darkly-git')
+options=('!debug')
 
 pkgver() {
     cd "$startdir/.."

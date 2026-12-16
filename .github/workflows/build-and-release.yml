@@ -46,10 +46,11 @@ jobs:
           useradd -m builduser
           chown -R builduser:builduser "$GITHUB_WORKSPACE"
           sudo -u builduser bash -c "cd '$GITHUB_WORKSPACE/arch' && makepkg -f --noconfirm"
-          pkg_file=$(find "$GITHUB_WORKSPACE/arch" -maxdepth 1 -name 'darkly-rim-*.pkg.tar.zst' | head -n 1)
+          pkg_file=$(find "$GITHUB_WORKSPACE/arch" -maxdepth 1 -name 'darkly-rim-*.pkg.tar.zst' ! -name '*-debug-*' | head -n 1)
           test -n "$pkg_file"
           out_file="darkly-rim-${{ needs.meta.outputs.version }}-archlinux-x86_64.pkg.tar.zst"
           mv "$pkg_file" "$GITHUB_WORKSPACE/$out_file"
+          pacman -Qip "$GITHUB_WORKSPACE/$out_file"
           pacman -Qlp "$GITHUB_WORKSPACE/$out_file" | head -n 40
           echo "ARTIFACT=$out_file" >> "$GITHUB_ENV"
       - name: Upload Arch package
