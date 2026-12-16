@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
 
+set(CPACK_PACKAGE_NAME "darkly-rim")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Personal fork of Darkly with customizable hover-colored window outlines")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/Bunny-H/Darkly-rim")
 set(CPACK_OUTPUT_FILE_PREFIX "${PROJECT_SOURCE_DIR}/packages")
 set(CPACK_VERBATIM_VARIABLES YES)
 
@@ -41,15 +44,44 @@ if(BUILD_RPMS)
     set(CPACK_SET_DESTDIR OFF)
     set(CMAKE_INSTALL_PREFIX "/usr")
     set(CPACK_PACKAGING_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
-    set(CPACK_RPM_FILE_NAME "${PROJECT_NAME}-${CPACK_PACKAGE_VERSION}.x86_64")
+    set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}.x86_64.rpm")
+    set(CPACK_RPM_PACKAGE_LICENSE "GPL-2.0-or-later")
+    set(CPACK_RPM_PACKAGE_PROVIDES "darkly")
+    set(CPACK_RPM_PACKAGE_CONFLICTS "darkly")
+    set(CPACK_RPM_PACKAGE_AUTOREQPROV ON)
+    set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
+        "/usr/lib64/qt6"
+        "/usr/lib64/qt6/plugins"
+        "/usr/lib64/qt6/plugins/styles"
+        "/usr/lib64/qt6/plugins/kstyle_config"
+        "/usr/lib64/qt6/plugins/org.kde.kdecoration3"
+        "/usr/lib64/qt6/plugins/org.kde.kdecoration3.kcm"
+        "/usr/share/applications"
+        "/usr/share/color-schemes"
+        "/usr/share/icons"
+        "/usr/share/icons/hicolor"
+        "/usr/share/icons/hicolor/scalable"
+        "/usr/share/icons/hicolor/scalable/apps"
+        "/usr/share/kservices6"
+        "/usr/share/kstyle"
+        "/usr/share/kstyle/themes"
+        "/usr/share/locale"
+        "/usr/share/plasma"
+        "/usr/share/plasma/desktoptheme"
+    )
 endif()
+
 if(BUILD_DEBS)
     set(CPACK_SET_DESTDIR OFF)
     set(CMAKE_INSTALL_PREFIX "/usr")
     set(CPACK_PACKAGING_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
-    set(CPACK_DEBIAN_FILE_NAME "${PROJECT_NAME}-${CPACK_PACKAGE_VERSION}_amd64")
-    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "DeltaCopy")
+    set(CPACK_DEBIAN_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}_amd64.deb")
+    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Bunny-H <https://github.com/Bunny-H/Darkly-rim>")
     set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
+    set(CPACK_DEBIAN_PACKAGE_PROVIDES "darkly")
+    set(CPACK_DEBIAN_PACKAGE_CONFLICTS "darkly")
+    set(CPACK_DEBIAN_PACKAGE_REPLACES "darkly")
+    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 endif()
 
 include(CPack)

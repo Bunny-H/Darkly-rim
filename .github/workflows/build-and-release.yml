@@ -1,0 +1,221 @@
+name: Build & Release Darkly-rim Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve version
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(tr -d '[:space:]' < VERSION)-$(git rev-parse --short HEAD)"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: ${VERSION}"
+
+  archlinux:
+    needs: meta
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm --needed base-devel git cmake extra-cmake-modules \
+            kdecoration qt6-declarative kcoreaddons kcmutils kcolorscheme kconfig \
+            kguiaddons kiconthemes kwindowsystem frameworkintegration libplasma
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build .pkg.tar.zst package
+        run: |
+          useradd -m builduser
+          chown -R builduser:builduser "$GITHUB_WORKSPACE"
+          sudo -u builduser bash -c "cd '$GITHUB_WORKSPACE/arch' && makepkg -f --noconfirm"
+          pkg_file=$(find "$GITHUB_WORKSPACE/arch" -maxdepth 1 -name 'darkly-rim-*.pkg.tar.zst' | head -n 1)
+          test -n "$pkg_file"
+          out_file="darkly-rim-${{ needs.meta.outputs.version }}-archlinux-x86_64.pkg.tar.zst"
+          mv "$pkg_file" "$GITHUB_WORKSPACE/$out_file"
+          pacman -Qlp "$GITHUB_WORKSPACE/$out_file" | head -n 40
+          echo "ARTIFACT=$out_file" >> "$GITHUB_ENV"
+      - name: Upload Arch package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: ${{ env.ARTIFACT }}
+          retention-days: 7
+
+  fedora:
+    needs: meta
+    runs-on: ubuntu-24.04
+    container: fedora:latest
+    steps:
+      - name: Install build dependencies
+        run: |
+          dnf install -y -q git gcc-c++ rpm-build cmake extra-cmake-modules gettext \
+            "cmake(KDecoration3)" kwin-devel libepoxy-devel \
+            kf6-kcolorscheme-devel kf6-kconfig-devel kf6-kconfigwidgets-devel \
+            kf6-kcoreaddons-devel kf6-kguiaddons-devel kf6-ki18n-devel \
+            kf6-kiconthemes-devel kf6-kwindowsystem-devel kf6-kirigami-devel \
+            kf6-kcmutils-devel kf6-frameworkintegration-devel \
+            qt6-qtbase-devel qt6-qtdeclarative-devel "cmake(Plasma)"
+      - uses: actions/checkout@v4
+      - name: Build Fedora .rpm package
+        run: |
+          cmake -B build -S . \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_QT6=ON \
+            -DBUILD_QT5=OFF \
+            -DBUILD_TESTING=OFF \
+            -DBUILD_RPMS=ON \
+            -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+            -Wno-dev
+          cmake --build build -j"$(nproc)"
+          (cd build && cpack -G RPM -V -DCPACK_THREADS="$(nproc)")
+          rpm_file=$(find packages -maxdepth 1 -name 'darkly-rim-*.rpm' | head -n 1)
+          test -n "$rpm_file"
+          source /etc/os-release
+          out_file="darkly-rim-${{ needs.meta.outputs.version }}-fedora${VERSION_ID}-x86_64.rpm"
+          mv "$rpm_file" "$GITHUB_WORKSPACE/$out_file"
+          rpm -qlp "$GITHUB_WORKSPACE/$out_file" | head -n 40
+          echo "ARTIFACT=$out_file" >> "$GITHUB_ENV"
+      - name: Upload Fedora RPM
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: ${{ env.ARTIFACT }}
+          retention-days: 7
+
+  opensuse-tumbleweed:
+    needs: meta
+    runs-on: ubuntu-24.04
+    container: opensuse/tumbleweed:latest
+    steps:
+      - name: Install build dependencies
+        run: |
+          zypper --non-interactive install --no-recommends \
+            git gcc-c++ rpm-build cmake extra-cmake-modules gettext-tools \
+            kdecoration6-devel kf6-kcolorscheme-devel kf6-kconfig-devel \
+            kf6-kconfigwidgets-devel kf6-kcoreaddons-devel kf6-kguiaddons-devel \
+            kf6-ki18n-devel kf6-kiconthemes-devel kf6-kwindowsystem-devel \
+            kf6-kirigami-devel kf6-kcmutils-devel kf6-frameworkintegration-devel \
+            libplasma6-devel qt6-base-devel qt6-declarative-devel qt6-quickwidgets-devel
+      - uses: actions/checkout@v4
+      - name: Build openSUSE Tumbleweed .rpm package
+        run: |
+          cmake -B build -S . \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_QT6=ON \
+            -DBUILD_QT5=OFF \
+            -DBUILD_TESTING=OFF \
+            -DBUILD_RPMS=ON \
+            -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+            -Wno-dev
+          cmake --build build -j"$(nproc)"
+          (cd build && cpack -G RPM -V -DCPACK_THREADS="$(nproc)")
+          rpm_file=$(find packages -maxdepth 1 -name 'darkly-rim-*.rpm' | head -n 1)
+          test -n "$rpm_file"
+          out_file="darkly-rim-${{ needs.meta.outputs.version }}-opensuse-tumbleweed-x86_64.rpm"
+          mv "$rpm_file" "$GITHUB_WORKSPACE/$out_file"
+          rpm -qlp "$GITHUB_WORKSPACE/$out_file" | head -n 40
+          echo "ARTIFACT=$out_file" >> "$GITHUB_ENV"
+      - name: Upload openSUSE RPM
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: ${{ env.ARTIFACT }}
+          retention-days: 7
+
+  deb:
+    needs: meta
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: debian:forky
+            label: debian-forky
+          - image: ubuntu:26.04
+            label: ubuntu-26.04
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install build dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            git ca-certificates build-essential cmake extra-cmake-modules gettext zstd dpkg-dev \
+            qt6-base-dev qt6-declarative-dev libkdecorations3-dev \
+            libkf6coreaddons-dev libkf6colorscheme-dev libkf6config-dev \
+            libkf6configwidgets-dev libkf6guiaddons-dev libkf6i18n-dev \
+            libkf6iconthemes-dev libkf6windowsystem-dev libkf6kcmutils-dev \
+            libkf6style-dev libkirigami-dev
+      - uses: actions/checkout@v4
+      - name: Build .deb package
+        run: |
+          cmake -B build -S . \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_QT6=ON \
+            -DBUILD_QT5=OFF \
+            -DBUILD_TESTING=OFF \
+            -DBUILD_DEBS=ON \
+            -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+            -Wno-dev
+          cmake --build build -j"$(nproc)"
+          (cd build && cpack -G DEB -V -DCPACK_THREADS="$(nproc)")
+          deb_file=$(find packages -maxdepth 1 -name 'darkly-rim-*.deb' | head -n 1)
+          test -n "$deb_file"
+          out_file="darkly-rim-${{ needs.meta.outputs.version }}-${{ matrix.label }}_amd64.deb"
+          mv "$deb_file" "$GITHUB_WORKSPACE/$out_file"
+          dpkg -c "$GITHUB_WORKSPACE/$out_file" | head -n 40
+          echo "ARTIFACT=$out_file" >> "$GITHUB_ENV"
+      - name: Upload DEB package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: ${{ env.ARTIFACT }}
+          retention-days: 7
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [meta, archlinux, fedora, opensuse-tumbleweed, deb]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download all built packages
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        run: |
+          cd dist
+          sha256sum darkly-rim-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            Automated multi-distro Qt6 packages built in native distro containers via GitHub Actions.
+
+            > **Note:** Only the Arch Linux (`.pkg.tar.zst`) package has been directly tested on a live desktop. The `.rpm` and `.deb` packages are compiled natively in their respective distribution containers — feedback from Fedora, openSUSE, Debian, and Ubuntu/Kubuntu users is welcome!
+          files: |
+            dist/darkly-rim-*
+            dist/SHA256SUMS.txt
