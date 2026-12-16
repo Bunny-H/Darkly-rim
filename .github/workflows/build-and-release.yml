@@ -159,7 +159,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
-            git ca-certificates build-essential cmake extra-cmake-modules gettext zstd dpkg-dev \
+            git ca-certificates build-essential cmake extra-cmake-modules gettext zstd dpkg-dev file \
             qt6-base-dev qt6-declarative-dev libkdecorations3-dev \
             libkf6coreaddons-dev libkf6colorscheme-dev libkf6config-dev \
             libkf6configwidgets-dev libkf6guiaddons-dev libkf6i18n-dev \
@@ -182,6 +182,7 @@ jobs:
           test -n "$deb_file"
           out_file="darkly-rim-${{ needs.meta.outputs.version }}-${{ matrix.label }}_amd64.deb"
           mv "$deb_file" "$GITHUB_WORKSPACE/$out_file"
+          dpkg-deb -I "$GITHUB_WORKSPACE/$out_file"
           dpkg -c "$GITHUB_WORKSPACE/$out_file" | head -n 40
           echo "ARTIFACT=$out_file" >> "$GITHUB_ENV"
       - name: Upload DEB package
