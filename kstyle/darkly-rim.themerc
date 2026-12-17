@@ -1,0 +1,6 @@
+[Misc]
+Name=Darkly-rim
+ConfigPage=kstyle_config/darklyrimstyleconfig
+Comment=Widget style for Qt Applications
+[KDE]
+WidgetStyle=Darkly-rim

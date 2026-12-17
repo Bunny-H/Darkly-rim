@@ -49,12 +49,12 @@
         "Description[zh_CN]": "修改窗口装饰外观",
         "Description[zh_TW]": "變更視窗裝飾外觀",
         "Icon": "preferences-system-windows",
-        "Name": "Darkly: Window Decoration",
+        "Name": "Darkly-rim: Window Decoration",
         "ServiceTypes": [
             "KCModule"
         ]
     },
-    "X-KDE-Keywords": "Darkly,decoration",
+    "X-KDE-Keywords": "Darkly-rim,Darkly,decoration",
     "X-KDE-ParentApp": "kcontrol",
     "X-KDE-Weight": 50
 }

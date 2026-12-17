@@ -313,3 +313,55 @@ msgstr "大"
 msgctxt "@item:inlistbox Shadow size:"
 msgid "Very Large"
 msgstr "非常大"
+
+
+msgid "Darkly-rim Settings"
+msgstr "Darkly-rim 設定"
+
+msgid "Plasma"
+msgstr "Plasma"
+
+msgid "Enable transparency and Gaussian blur for Darkly-rim Plasma theme"
+msgstr "為 Darkly-rim Plasma 主題啟用透明與高斯模糊效果"
+
+msgid "Applies to Start Menu, System Tray, Plasma popups, and optionally panels and tooltips. Overrides are stored only for Darkly-rim and never affect other Plasma themes."
+msgstr "套用於開始功能表、系統匣等 Plasma 彈出視窗，以及可選的面板與工具提示。覆寫僅儲存在 Darkly-rim 主題下，不會影響其他 Plasma 主題。"
+
+msgid "Normal State (No Maximized Window)"
+msgstr "一般狀態（無最大化視窗時）"
+
+msgid "Opacity:"
+msgstr "不透明度："
+
+msgid "Maximized Window State (Adaptive)"
+msgstr "視窗最大化狀態（自適應）"
+
+msgid "Use different opacity when a window is maximized"
+msgstr "有視窗最大化時切換不同的高斯模糊不透明度"
+
+msgid "Automatically switch Start Menu, System Tray, and Panel opacity when a window is maximized or touches the panel (keeps Gaussian blur behind)."
+msgstr "當有視窗最大化或接觸面板時，自動切換開始功能表、系統匣與面板的不透明度（保留背景高斯模糊）。"
+
+msgid "Maximized opacity:"
+msgstr "最大化時不透明度："
+
+msgid "Options && Scope"
+msgstr "選項與套用範圍"
+
+msgid "Enable background contrast effect (improves text readability)"
+msgstr "啟用背景對比增強效果（提升文字可讀性）"
+
+msgid "Apply to Panel"
+msgstr "套用至面板"
+
+msgid "Apply to Tooltips"
+msgstr "套用至工具提示"
+
+msgid "Background Blur Strength (KWin Global Setting)"
+msgstr "背景模糊強度（KWin 全域設定）"
+
+msgid "Blur strength:"
+msgstr "模糊強度："
+
+msgid "Adjusts KWin's global Blur effect strength (1–15). Only written to kwinrc when you change this slider."
+msgstr "調整 KWin 全域模糊特效強度（1–15）。僅在您主動調整此滑桿並套用時才會寫入 kwinrc。"

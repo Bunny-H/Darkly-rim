@@ -313,3 +313,55 @@ msgstr "大"
 msgctxt "@item:inlistbox Shadow size:"
 msgid "Very Large"
 msgstr "非常に大"
+
+
+msgid "Darkly-rim Settings"
+msgstr "Darkly-rim 設定"
+
+msgid "Plasma"
+msgstr "Plasma"
+
+msgid "Enable transparency and Gaussian blur for Darkly-rim Plasma theme"
+msgstr "Darkly-rim Plasma テーマの透過とガウスぼかしを有効にする"
+
+msgid "Applies to Start Menu, System Tray, Plasma popups, and optionally panels and tooltips. Overrides are stored only for Darkly-rim and never affect other Plasma themes."
+msgstr "スタートメニュー、システムトレイ、Plasma ポップアップ、および任意のパネル・ツールチップに適用されます。Darkly-rim 専用に保存され、他の Plasma テーマには影響しません。"
+
+msgid "Normal State (No Maximized Window)"
+msgstr "通常状態（最大化ウィンドウなし）"
+
+msgid "Opacity:"
+msgstr "不透明度:"
+
+msgid "Maximized Window State (Adaptive)"
+msgstr "ウィンドウ最大化状態（アダプティブ）"
+
+msgid "Use different opacity when a window is maximized"
+msgstr "ウィンドウ最大化時に別の不透明度へ切り替える"
+
+msgid "Automatically switch Start Menu, System Tray, and Panel opacity when a window is maximized or touches the panel (keeps Gaussian blur behind)."
+msgstr "ウィンドウが最大化またはパネルに接しているとき、スタートメニュー・システムトレイ・パネルの不透明度を自動で切り替えます（背景のガウスぼかしは維持）。"
+
+msgid "Maximized opacity:"
+msgstr "最大化時の不透明度:"
+
+msgid "Options && Scope"
+msgstr "オプション && 適用範囲"
+
+msgid "Enable background contrast effect (improves text readability)"
+msgstr "背景コントラスト効果を有効にする（文字の視認性を向上）"
+
+msgid "Apply to Panel"
+msgstr "パネルに適用"
+
+msgid "Apply to Tooltips"
+msgstr "ツールチップに適用"
+
+msgid "Background Blur Strength (KWin Global Setting)"
+msgstr "背景ぼかし強度（KWin グローバル設定）"
+
+msgid "Blur strength:"
+msgstr "ぼかし強度:"
+
+msgid "Adjusts KWin's global Blur effect strength (1–15). Only written to kwinrc when you change this slider."
+msgstr "KWin のグローバルぼかし強度（1–15）を調整します。このスライダーを変更したときのみ kwinrc に書き込まれます。"

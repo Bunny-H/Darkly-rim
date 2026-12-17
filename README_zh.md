@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-> **[Bali10050/Darkly](https://github.com/Bali10050/Darkly) 的个人衍生版** —— 完整保留 Darkly 原生的 Qt6 控件风格、毛玻璃标题栏与丝滑动画，同时参考 [Klassy](https://github.com/paulmcauley/klassy) 加入了可自定义的**窗口精细轮廓 + 标题栏按钮悬停边框变色**效果。
+> **[Bali10050/Darkly](https://github.com/Bali10050/Darkly) 的个人衍生版** —— 采用完全独立的 **`Darkly-rim`** 命名空间，可与原版 Darkly 干净并存；在完整保留 Darkly 原生 Qt6 控件风格、标题栏与丝滑动画的基础上，加入了可自定义的**窗口精细轮廓 + 标题栏按钮悬停边框变色**（灵感来自 [Klassy](https://github.com/paulmcauley/klassy)），以及**开始菜单 / 状态与通知 / 面板透明与自适应高斯模糊**效果。
 >
 > 如需原版 Darkly、Flatpak 打包或官方预编译包，请前往上游仓库 **[Bali10050/Darkly](https://github.com/Bali10050/Darkly)**。
 
@@ -10,6 +10,12 @@
 
 ## Darkly-rim 新增特性
 
+- **与原版 `Darkly` 干净并存**：所有插件、配置模块、Plasma 主题、配色方案、配置文件（`~/.config/darkly-rimrc`）、D-Bus 通道与启动器（`darkly-rim-settings6`）全部独立为 `Darkly-rim` / `darkly-rim`，无需卸载原版 `Darkly`，可在系统设置中同时保留并自由切换。
+- **Plasma 透明与自适应高斯模糊**：在 **系统设置 → 颜色和主题 → 应用程序风格 → Darkly-rim 配置 → Plasma**（或直接运行 `darkly-rim-settings6`）中可自由配置：
+  - 一键启用 **开始菜单、状态与通知（所有 Plasma 弹窗）**，以及可选的 **任务栏面板** 与 **悬浮提示框** 的透明与高斯模糊效果
+  - **双态自适应不透明度切换**：支持无窗口最大化时使用较通透的高斯模糊，有窗口最大化时自动切换为另一套不透明度（保留背景高斯模糊，或按需拉到 100% 不透明）
+  - 可自由调节常态/最大化态不透明度、背景对比度增强，以及可选的 KWin 全局模糊强度（1–15）快捷滑块
+  - **严格主题隔离**：所有覆写仅写入 `~/.local/share/plasma/desktoptheme/darkly-rim/`，切换到 Breeze、原版 `Darkly` 或其他任何 Plasma 主题时零污染
 - **常态极细窗口轮廓**：基于 KWin 原生 GPU 加速的 `KDecoration3::BorderOutline` 绘制，即使窗口设为「无边框」也能完美贴合圆角，并自动适配窗口聚焦状态与屏幕贴边/平铺。
 - **标题栏按钮悬停联动变色**：鼠标移到关闭、最大化、最小化按钮上时，窗口外圈轮廓会同步 Darkly 按钮自身的 `InOutQuad` 缓动曲线与动画时长，平滑过渡颜色与粗细；在按钮之间直接滑动时也会无缝过渡，不闪烁不回弹。
   | 按钮 | 默认悬停边框颜色 |
@@ -17,7 +23,7 @@
   | **关闭 (`×`)** | 珊瑚红 `#f2555a` |
   | **最大化 / 还原 (`□`)** | 暖黄 `#f5c542` |
   | **最小化 (`−`)** | 天蓝 `#4ea8ff` |
-- **独立的「轮廓」设置标签页**：在 **系统设置 → 颜色和主题 → 窗口装饰 → Darkly 配置 → 轮廓** 中可自由调整：
+- **独立的「轮廓」设置标签页**：在 **系统设置 → 颜色和主题 → 窗口装饰 → Darkly-rim 配置 → 轮廓** 中可自由调整：
   - 开关基础窗口轮廓，调节不透明度与粗细（`px`）
   - 开关悬停按钮边框变色，调节悬停时的不透明度与粗细（`px`）
   - 分别自定义关闭、最大化、最小化按钮对应的边框颜色
@@ -36,7 +42,7 @@
 
 ### Arch Linux / CachyOS 等 Arch 系发行版（推荐）
 
-仓库内置了 [`arch/PKGBUILD`](arch/PKGBUILD)，包名为 `darkly-rim-git`（已声明 `provides=('darkly')`、`conflicts=('darkly')`），可干净替换原版且不会被常规 `pacman`/`paru` 更新覆盖：
+仓库内置了 [`arch/PKGBUILD`](arch/PKGBUILD)，包名为 `darkly-rim-git`，已解除与原版 `darkly` 的包冲突，可与原版并存安装：
 
 ```bash
 git clone https://github.com/Bunny-H/Darkly-rim.git
@@ -70,9 +76,10 @@ sudo cmake --install build
 
 ### 启用与配置
 
-1. 打开 **系统设置 → 颜色和主题 → 窗口装饰**，选择 **Darkly**。
-2. 点击 Darkly 右下角的配置图标，切到 **轮廓** 标签页，按喜好调节颜色、不透明度与线宽。
-3. 如果你之前已经安装并加载过原版 `darkly`，替换安装后若未立即看到新效果，**注销并重新登录**让 KWin 加载新版窗口装饰插件即可。
+1. 打开 **系统设置 → 颜色和主题**，在「应用程序风格」「窗口装饰」「Plasma 视觉风格」（及可选「颜色」）中分别选择 **Darkly-rim**。
+2. 点击 **Darkly-rim** 窗口装饰的配置图标（或运行 `darkly-rim-settings6`），切到 **轮廓** 标签页调节边框颜色、不透明度与线宽。
+3. 在 **Darkly-rim** 控件风格配置的 **Plasma** 标签页中，开启透明与高斯模糊效果，并按需配置常态与最大化态的不透明度及 KWin 背景模糊强度。
+4. 如需保留之前在原版 `Darkly` 中调好的参数，可将 `~/.config/darklyrc` 复制为 `~/.config/darkly-rimrc`。
 
 > [!TIP]
 > 在窗口装饰页面把「窗口边框大小」设为 **无边框** 或 **无侧边框**，再配合本分支的极细轮廓线，毛玻璃边缘的观感最精致。

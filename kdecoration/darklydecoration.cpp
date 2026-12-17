@@ -198,7 +198,7 @@ QColor Decoration::titleBarColor() const
     }
 
     if (m_internalSettings->blurTransparentTitleBar()) {
-        const KConfigGroup style = KSharedConfig::openConfig(QStringLiteral("darklyrc"))->group(QStringLiteral("Style"));
+        const KConfigGroup style = KSharedConfig::openConfig(QStringLiteral("darkly-rimrc"))->group(QStringLiteral("Style"));
         int opacity = style.readEntry("ToolBarOpacity", 100);
         // the style paints the toolbar opaque in inactive windows with OpaqueInactiveWindows
         if (!c->isActive() && style.readEntry("OpaqueInactiveWindows", false))

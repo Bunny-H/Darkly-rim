@@ -1,0 +1,27 @@
+[Desktop Entry]
+Exec=kcmshell6 darklyrimdecorationconfig
+Icon=preferences-system-windows
+Type=Service
+X-KDE-ServiceTypes=KCModule
+
+X-KDE-Library=org.kde.kdecoration3/org.kde.darkly-rim
+X-KDE-PluginKeyword=kcmodule
+X-KDE-ParentApp=kcontrol
+X-KDE-Weight=60
+
+Name=Darkly-rim Window Decoration
+Name[de]=Darkly-rim-Fensterdekoration
+Name[fr]=Décoration de fenêtre Darkly-rim
+Name[ja]=Darkly-rim ウィンドウ装飾
+Name[ko]=Darkly-rim 창 장식
+Name[zh_CN]=Darkly-rim 窗口装饰
+Name[zh_TW]=Darkly-rim 視窗裝飾
+Comment=Modify the appearance of window decorations
+Comment[de]=Das Erscheinungsbild der Fensterdekorationen ändern
+Comment[fr]=Modifier l'apparence des décorations des fenêtres
+Comment[ja]=ウィンドウ装飾の外観を編集
+Comment[ko]=창 장식의 모습을 수정합니다
+Comment[zh_CN]=修改窗口装饰外观
+Comment[zh_TW]=變更視窗裝飾外觀
+X-KDE-Keywords=darkly-rim,darkly,decoration
+X-KDE-Keywords[zh_CN]=darkly-rim,darkly,装饰,修饰

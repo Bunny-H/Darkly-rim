@@ -10,12 +10,8 @@ CMAKE_OPTS=(
     -Wno-dev
     -DKDE_INSTALL_USE_QT_SYS_PATHS=ON
 )
-PROJECT="darkly"
-_PROJECT="Darkly"
-
-OLD_PROJECT="lightly"
-_OLD_PROJECT="Lightly"
-
+PROJECT="darkly-rim"
+_PROJECT="Darkly-rim"
 
 build_qt6() {
     echo " *** Building with QT6 *** "
@@ -52,94 +48,49 @@ remove_build() {
     cd "$SRC_DIR"
 }
 
-# if existing
+# Remove only Darkly-rim Qt6 files (preserves upstream Darkly if installed)
 remove_qt6_files() {
     files=(
         "/usr/lib64/qt6/plugins/styles/${PROJECT}6.so*"
         "/usr/lib/qt6/plugins/styles/${PROJECT}6.so*"
+        "/usr/lib/x86_64-linux-gnu/qt6/plugins/styles/${PROJECT}6.so*"
         "/usr/share/kstyle/themes/${PROJECT}.themerc"
-        "/usr/lib64/qt6/plugins/kstyle_config/${PROJECT}styleconfig.so*"
-        "/usr/lib/qt6/plugins/kstyle_config/${PROJECT}styleconfig.so*"
-        "/usr/share/applications/${PROJECT}styleconfig.desktop"
+        "/usr/lib64/qt6/plugins/kstyle_config/darklyrimstyleconfig.so*"
+        "/usr/lib/qt6/plugins/kstyle_config/darklyrimstyleconfig.so*"
+        "/usr/lib/x86_64-linux-gnu/qt6/plugins/kstyle_config/darklyrimstyleconfig.so*"
+        "/usr/share/applications/darklyrimstyleconfig.desktop"
         "/usr/bin/${PROJECT}-settings6"
         "/usr/share/icons/hicolor/scalable/apps/${PROJECT}-settings.svgz"
-        "/usr/lib64/lib${PROJECT}common6.so*"
-        "/usr/lib/lib${PROJECT}common6.so.*"
-        "/usr/lib64/lib${PROJECT}common6.so*"
-        "/usr/lib/lib${PROJECT}common6.so*"
         "/usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.${PROJECT}.so*"
         "/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.${PROJECT}.so*"
-        "/usr/lib64/qt6/plugins/org.kde.kdecoration3.kcm/kcm_${PROJECT}decoration.so*"
-        "/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_${PROJECT}decoration.so*"
-        "/usr/share/applications/kcm_${PROJECT}decoration.desktop"
-        "/usr/lib64/cmake/${PROJECT}/${PROJECT}Config.cmake"
-        "/usr/lib/cmake/${PROJECT}/${PROJECT}Config.cmake"
-        "/usr/lib64/cmake/${PROJECT}/${PROJECT}ConfigVersion.cmake"
-        "/usr/lib/cmake/${PROJECT}/${PROJECT}ConfigVersion.cmake"
-        "/usr/share/color-schemes/${_PROJECT}.colors"
-        /usr/lib/cmake/"${PROJECT^}"
         "/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3/org.kde.${PROJECT}.so*"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/kstyle_config/${PROJECT}styleconfig.so*"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3.kcm/kcm_${PROJECT}decoration.so*"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/styles/${PROJECT}6.so*"
-        "/usr/lib64/qt6/plugins/styles/${OLD_PROJECT}6.so*"
-        "/usr/lib/qt6/plugins/styles/${OLD_PROJECT}6.so*"
-        "/usr/share/kstyle/themes/${OLD_PROJECT}.themerc"
-        "/usr/lib64/qt6/plugins/kstyle_config/${OLD_PROJECT}styleconfig.so*"
-        "/usr/lib/qt6/plugins/kstyle_config/${OLD_PROJECT}styleconfig.so*"
-        "/usr/share/applications/${OLD_PROJECT}styleconfig.desktop"
-        "/usr/bin/${OLD_PROJECT}-settings6"
-        "/usr/share/icons/hicolor/scalable/apps/${OLD_PROJECT}-settings.svgz"
-        "/usr/lib64/lib${OLD_PROJECT}common6.so*"
-        "/usr/lib/lib${OLD_PROJECT}common6.so.*"
-        "/usr/lib64/lib${OLD_PROJECT}common6.so*"
-        "/usr/lib/lib${OLD_PROJECT}common6.so*"
-        "/usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.${OLD_PROJECT}.so*"
-        "/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.${OLD_PROJECT}.so*"
-        "/usr/lib64/qt6/plugins/org.kde.kdecoration3.kcm/kcm_${OLD_PROJECT}decoration.so*"
-        "/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_${OLD_PROJECT}decoration.so*"
-        "/usr/share/applications/kcm_${OLD_PROJECT}decoration.desktop"
-        "/usr/lib64/cmake/${OLD_PROJECT}/${OLD_PROJECT}Config.cmake"
-        "/usr/lib/cmake/${OLD_PROJECT}/${OLD_PROJECT}Config.cmake"
-        "/usr/lib64/cmake/${PROJECT}/${OLD_PROJECT}ConfigVersion.cmake"
-        "/usr/lib/cmake/${OLD_PROJECT}/${OLD_PROJECT}ConfigVersion.cmake"
-        "/usr/share/color-schemes/${_OLD_PROJECT}.colors"
-        /usr/lib/cmake/"${OLD_PROJECT^}"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3/org.kde.${OLD_PROJECT}.so*"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/kstyle_config/${OLD_PROJECT}styleconfig.so*"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3.kcm/kcm_${OLD_PROJECT}decoration.so*"
-        "/usr/lib/x86_64-linux-gnu/qt6/plugins/styles/${OLD_PROJECT}6.so*"
-        "/usr/share/kservices6/${PROJECT}decorationconfig.desktop"
+        "/usr/lib64/qt6/plugins/org.kde.kdecoration3.kcm/kcm_darklyrimdecoration.so*"
+        "/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_darklyrimdecoration.so*"
+        "/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3.kcm/kcm_darklyrimdecoration.so*"
+        "/usr/share/applications/kcm_darklyrimdecoration.desktop"
+        "/usr/share/kservices6/darklyrimdecorationconfig.desktop"
+        "/usr/lib64/cmake/DarklyRim"
+        "/usr/lib/cmake/DarklyRim"
+        "/usr/share/color-schemes/${_PROJECT}.colors"
+        "/usr/share/plasma/desktoptheme/${PROJECT}"
     )
 
-    for f in ${files[@]}; do
-        sudo rm -rf "$f"
+    for f in "${files[@]}"; do
+        sudo rm -rf $f
     done
 }
 
-# if existing
+# Remove only Darkly-rim Qt5 files
 remove_qt5_files() {
     files=(
         "/usr/lib64/qt5/plugins/styles/${PROJECT}5.so*"
         "/usr/lib/qt5/plugins/styles/${PROJECT}5.so*"
-        "/usr/lib64/lib${PROJECT}common5.so*"
-        "/usr/lib/lib${PROJECT}common5.so*"
-        "/usr/lib64/lib${PROJECT}common5.so*"
-        "/usr/lib/lib${PROJECT}common5.so*"
         "/usr/lib64/qt/plugins/styles/${PROJECT}5.so*"
         "/usr/lib/x86_64-linux-gnu/qt5/plugins/styles/${PROJECT}5.so*"
-        "/usr/lib64/qt5/plugins/styles/${OLD_PROJECT}5.so*"
-        "/usr/lib/qt5/plugins/styles/${OLD_PROJECT}5.so*"
-        "/usr/lib64/lib${OLD_PROJECT}common5.so*"
-        "/usr/lib/lib${OLD_PROJECT}common5.so*"
-        "/usr/lib64/lib${OLD_PROJECT}common5.so*"
-        "/usr/lib/lib${OLD_PROJECT}common5.so*"
-        "/usr/lib64/qt/plugins/styles/${OLD_PROJECT}5.so*"
-        "/usr/lib/x86_64-linux-gnu/qt5/plugins/styles/${OLD_PROJECT}5.so*"
     )
 
-    for f in ${files[@]}; do
-        sudo rm -rf "$f"
+    for f in "${files[@]}"; do
+        sudo rm -rf $f
     done
 }
 

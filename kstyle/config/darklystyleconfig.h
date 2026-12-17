@@ -40,6 +40,9 @@ public:
 
 private:
     std::list<QString> _shadowSizes = {"None", "Small", "Medium", "Large", "VeryLarge"};
+    int _initialKWinBlurStrength = 5;
+
+    void updatePlasmaControlsState();
 
 Q_SIGNALS:
 

@@ -2,7 +2,7 @@
 
 English | [简体中文](README_zh.md)
 
-> **Personal fork of [Bali10050/Darkly](https://github.com/Bali10050/Darkly)** — keeping Darkly's native Qt6 style, window decoration, and animations intact while adding a subtle window outline that smoothly shifts color when hovering over titlebar buttons (inspired by [Klassy](https://github.com/paulmcauley/klassy)).
+> **Personal fork of [Bali10050/Darkly](https://github.com/Bali10050/Darkly)** — coexists side-by-side with upstream Darkly under its own **`Darkly-rim`** namespace, adding customizable hover-colored window outlines (inspired by [Klassy](https://github.com/paulmcauley/klassy)) and configurable Plasma Start Menu / System Tray / Panel transparency and adaptive Gaussian blur.
 >
 > Looking for the original upstream project, Flatpak bundles, or pre-built packages? Please visit **[Bali10050/Darkly](https://github.com/Bali10050/Darkly)**.
 
@@ -10,6 +10,12 @@ English | [简体中文](README_zh.md)
 
 ## What's Added in Darkly-rim
 
+- **Clean Side-by-Side Coexistence with Upstream `Darkly`**: Installs under its own `Darkly-rim` / `darkly-rim` identifiers (`styles/darkly-rim6.so`, `org.kde.darkly-rim.so`, Plasma theme `darkly-rim`, color scheme `Darkly-rim`, launcher `darkly-rim-settings6`, config `~/.config/darkly-rimrc`, and dedicated D-Bus channels). You can install both upstream `Darkly` and `Darkly-rim` at the same time with zero file or config conflicts.
+- **Configurable Plasma Transparency & Adaptive Gaussian Blur**: Open **System Settings → Colors & Themes → Application Style → Darkly-rim → Configure → Plasma** (or run `darkly-rim-settings6`) to customize the `Darkly-rim` Plasma theme:
+  - Toggle transparency and Gaussian blur for **Start Menu (Kickoff)**, **System Tray**, **Plasma popups**, and optionally **Panel** and **Tooltips**
+  - **Adaptive maximized opacity**: set a lighter translucent Gaussian blur when no window is maximized, and automatically switch to a separate opacity (still keeping Gaussian blur behind, or 100% opaque if desired) when a window is maximized
+  - Adjustable normal opacity, maximized opacity, Plasma background contrast effect, and an opt-in KWin global blur strength (`1–15`) slider
+  - **Zero theme pollution**: overrides are written strictly under `~/.local/share/plasma/desktoptheme/darkly-rim/` and never affect Breeze, upstream `Darkly`, or any other Plasma theme
 - **Subtle Base Window Outline**: Draws a clean, GPU-accelerated rounded outline around windows via KWin's native `KDecoration3::BorderOutline` API (works even with **No Borders** enabled, and adapts cleanly to window focus, rounded corners, and tiled screen edges).
 - **Smooth Hover-Colorized Rim**: Hovering over the titlebar control buttons smoothly transitions the outline's color and thickness using Darkly's own `InOutQuad` animation curve and duration — including seamless mid-animation transitions when sliding directly between buttons.
   | Button | Default Hover Color |
@@ -17,7 +23,7 @@ English | [简体中文](README_zh.md)
   | **Close (`×`)** | Coral Red `#f2555a` |
   | **Maximize / Restore (`□`)** | Warm Yellow `#f5c542` |
   | **Minimize (`−`)** | Sky Blue `#4ea8ff` |
-- **Dedicated `Outline` Settings Tab**: Open **System Settings → Colors & Themes → Window Decorations → Darkly → Configure → Outline** to customize:
+- **Dedicated `Outline` Settings Tab**: Open **System Settings → Colors & Themes → Window Decorations → Darkly-rim → Configure → Outline** to customize:
   - Toggle subtle base window outline, opacity, and thickness (`px`)
   - Toggle hover button outline colorization, opacity, and thickness (`px`)
   - Custom colors for Close, Maximize, and Minimize buttons
@@ -36,7 +42,7 @@ English | [简体中文](README_zh.md)
 
 ### Arch Linux / CachyOS / Arch-based (Recommended)
 
-A ready-to-use `PKGBUILD` is included under [`arch/`](arch/PKGBUILD). It installs as `darkly-rim-git` (`provides=('darkly')`, `conflicts=('darkly')`), so regular `pacman`/`paru` updates won't overwrite your build:
+A ready-to-use `PKGBUILD` is included under [`arch/`](arch/PKGBUILD). It installs as `darkly-rim-git` and coexists cleanly alongside upstream `darkly` without package conflicts:
 
 ```bash
 git clone https://github.com/Bunny-H/Darkly-rim.git
@@ -68,11 +74,12 @@ cmake --build build -j"$(nproc)"
 sudo cmake --install build
 ```
 
-### Applying the Decoration
+### Applying Darkly-rim
 
-1. Go to **System Settings → Colors & Themes → Window Decorations** and select **Darkly**.
-2. Click the **Configure** icon on Darkly and open the **Outline** tab to tweak colors, opacity, and thickness.
-3. If you upgraded from an already-loaded `darkly` installation and don't see the new outline right away, **log out and log back in** so KWin loads the updated decoration plugin.
+1. Select **Darkly-rim** in **System Settings → Colors & Themes** under **Application Style**, **Window Decorations**, **Plasma Style**, and (optionally) **Colors**.
+2. Click **Configure** on **Darkly-rim** in **Window Decorations** (or run `darkly-rim-settings6`) and open the **Outline** tab to tweak window outline colors, opacity, and thickness.
+3. Open the **Plasma** tab in **Darkly-rim** Widget Style settings (`darkly-rim-settings6`) to enable transparency and Gaussian blur, and configure normal vs. maximized opacity for the Start Menu, System Tray, Panel, and Tooltips.
+4. To migrate existing settings from upstream `Darkly`, copy `~/.config/darklyrc` to `~/.config/darkly-rimrc`.
 
 > [!TIP]
 > Pairing **No Borders** (or **No Side Borders**) with the subtle base outline gives the cleanest frosted-glass rim look.

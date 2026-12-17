@@ -1,9 +1,9 @@
 # Maintainer: Bunny-H
 
 pkgname=darkly-rim-git
-pkgver=0.5.49.r2955.g4f9dbbfe
+pkgver=0.5.49.r2961.g13360646
 pkgrel=1
-pkgdesc="Personal fork of Darkly with customizable hover-colored window outlines"
+pkgdesc="Personal fork of Darkly with hover-colored window outlines and customizable Plasma Gaussian blur (coexists with Darkly)"
 arch=('x86_64')
 url="https://github.com/Bunny-H/Darkly-rim"
 license=('GPL-2.0-or-later')
@@ -21,8 +21,8 @@ depends=(
     'libplasma'
 )
 makedepends=('cmake' 'extra-cmake-modules' 'git')
-provides=('darkly')
-conflicts=('darkly' 'darkly-bin' 'darkly-git')
+provides=('darkly-rim')
+conflicts=('darkly-rim')
 options=('!debug')
 
 pkgver() {

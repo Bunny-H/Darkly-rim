@@ -313,3 +313,55 @@ msgstr "Groß"
 msgctxt "@item:inlistbox Shadow size:"
 msgid "Very Large"
 msgstr "Sehr groß"
+
+
+msgid "Darkly-rim Settings"
+msgstr "Darkly-rim-Einstellungen"
+
+msgid "Plasma"
+msgstr "Plasma"
+
+msgid "Enable transparency and Gaussian blur for Darkly-rim Plasma theme"
+msgstr "Transparenz und Gaußsche Weichzeichnung für das Darkly-rim-Plasma-Design aktivieren"
+
+msgid "Applies to Start Menu, System Tray, Plasma popups, and optionally panels and tooltips. Overrides are stored only for Darkly-rim and never affect other Plasma themes."
+msgstr "Gilt für Startmenü, Systemabschnitt, Plasma-Popups sowie optional Kontrollleisten und Kurzinfos. Überschreibungen gelten ausschließlich für Darkly-rim."
+
+msgid "Normal State (No Maximized Window)"
+msgstr "Normalzustand (kein maximiertes Fenster)"
+
+msgid "Opacity:"
+msgstr "Deckkraft:"
+
+msgid "Maximized Window State (Adaptive)"
+msgstr "Maximierter Fensterzustand (adaptiv)"
+
+msgid "Use different opacity when a window is maximized"
+msgstr "Andere Deckkraft verwenden, wenn ein Fenster maximiert ist"
+
+msgid "Automatically switch Start Menu, System Tray, and Panel opacity when a window is maximized or touches the panel (keeps Gaussian blur behind)."
+msgstr "Wechselt die Deckkraft von Startmenü, Systemabschnitt und Kontrollleiste automatisch bei maximierten Fenstern (behält die Gaußsche Weichzeichnung bei)."
+
+msgid "Maximized opacity:"
+msgstr "Deckkraft bei maximiertem Fenster:"
+
+msgid "Options && Scope"
+msgstr "Optionen && Geltungsbereich"
+
+msgid "Enable background contrast effect (improves text readability)"
+msgstr "Hintergrundkontrast-Effekt aktivieren (verbessert Textlesbarkeit)"
+
+msgid "Apply to Panel"
+msgstr "Auf Kontrollleiste anwenden"
+
+msgid "Apply to Tooltips"
+msgstr "Auf Kurzinfos anwenden"
+
+msgid "Background Blur Strength (KWin Global Setting)"
+msgstr "Hintergrund-Weichzeichnungsstärke (globale KWin-Einstellung)"
+
+msgid "Blur strength:"
+msgstr "Weichzeichnungsstärke:"
+
+msgid "Adjusts KWin's global Blur effect strength (1–15). Only written to kwinrc when you change this slider."
+msgstr "Passt die globale KWin-Weichzeichnungsstärke (1–15) an. Wird nur beim Ändern dieses Reglers in kwinrc gespeichert."

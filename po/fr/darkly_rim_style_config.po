@@ -313,3 +313,55 @@ msgstr "Grande"
 msgctxt "@item:inlistbox Shadow size:"
 msgid "Very Large"
 msgstr "Très grande"
+
+
+msgid "Darkly-rim Settings"
+msgstr "Paramètres Darkly-rim"
+
+msgid "Plasma"
+msgstr "Plasma"
+
+msgid "Enable transparency and Gaussian blur for Darkly-rim Plasma theme"
+msgstr "Activer la transparence et le flou gaussien pour le thème Plasma Darkly-rim"
+
+msgid "Applies to Start Menu, System Tray, Plasma popups, and optionally panels and tooltips. Overrides are stored only for Darkly-rim and never affect other Plasma themes."
+msgstr "S’applique au menu Démarrer, à la boîte à miniatures, aux fenêtres contextuelles Plasma, et en option au panneau et aux infobulles. Stocké uniquement pour Darkly-rim."
+
+msgid "Normal State (No Maximized Window)"
+msgstr "État normal (aucune fenêtre maximisée)"
+
+msgid "Opacity:"
+msgstr "Opacité :"
+
+msgid "Maximized Window State (Adaptive)"
+msgstr "État de fenêtre maximisée (adaptatif)"
+
+msgid "Use different opacity when a window is maximized"
+msgstr "Utiliser une opacité différente lorsqu’une fenêtre est maximisée"
+
+msgid "Automatically switch Start Menu, System Tray, and Panel opacity when a window is maximized or touches the panel (keeps Gaussian blur behind)."
+msgstr "Change automatiquement l’opacité du menu Démarrer, de la boîte à miniatures et du panneau lorsqu’une fenêtre est maximisée (conserve le flou gaussien)."
+
+msgid "Maximized opacity:"
+msgstr "Opacité maximisée :"
+
+msgid "Options && Scope"
+msgstr "Options && portée"
+
+msgid "Enable background contrast effect (improves text readability)"
+msgstr "Activer l’effet de contraste d’arrière-plan (améliore la lisibilité)"
+
+msgid "Apply to Panel"
+msgstr "Appliquer au panneau"
+
+msgid "Apply to Tooltips"
+msgstr "Appliquer aux infobulles"
+
+msgid "Background Blur Strength (KWin Global Setting)"
+msgstr "Intensité du flou d’arrière-plan (paramètre global KWin)"
+
+msgid "Blur strength:"
+msgstr "Intensité du flou :"
+
+msgid "Adjusts KWin's global Blur effect strength (1–15). Only written to kwinrc when you change this slider."
+msgstr "Ajuste l’intensité globale de l’effet de flou KWin (1–15). Écrit dans kwinrc uniquement lorsque vous modifiez ce curseur."

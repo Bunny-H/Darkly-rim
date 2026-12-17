@@ -72,3 +72,28 @@ ecm_add_test(
     TEST_NAME
         opaqueinactivewindows_test${QT_MAJOR_VERSION}
 )
+
+if(QT_MAJOR_VERSION EQUAL 6)
+    find_package(Qt6 ${TEST_QT_VERSION} CONFIG QUIET COMPONENTS Svg)
+    ecm_add_test(
+        plasmathemehelper_test.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../config/darklyplasmathemehelper.cpp
+        ${test_config_SRCS}
+        LINK_LIBRARIES
+            Qt6::Test
+            Qt6::Widgets
+            Qt6::DBus
+            Qt6::Xml
+            KF6::ConfigCore
+            KF6::ConfigGui
+        TEST_NAME
+            plasmathemehelper_test6
+    )
+    target_compile_definitions(plasmathemehelper_test6 PRIVATE
+        DARKLY_SOURCE_DESKTOPTHEME_DIR="${CMAKE_SOURCE_DIR}/desktoptheme"
+    )
+    if(Qt6Svg_FOUND)
+        target_link_libraries(plasmathemehelper_test6 Qt6::Svg)
+        target_compile_definitions(plasmathemehelper_test6 PRIVATE DARKLY_TEST_HAVE_QT_SVG)
+    endif()
+endif()

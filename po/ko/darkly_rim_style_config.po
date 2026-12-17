@@ -313,3 +313,55 @@ msgstr "크게"
 msgctxt "@item:inlistbox Shadow size:"
 msgid "Very Large"
 msgstr "매우 크게"
+
+
+msgid "Darkly-rim Settings"
+msgstr "Darkly-rim 설정"
+
+msgid "Plasma"
+msgstr "Plasma"
+
+msgid "Enable transparency and Gaussian blur for Darkly-rim Plasma theme"
+msgstr "Darkly-rim Plasma 테마에 투명도 및 가우시안 블러 사용"
+
+msgid "Applies to Start Menu, System Tray, Plasma popups, and optionally panels and tooltips. Overrides are stored only for Darkly-rim and never affect other Plasma themes."
+msgstr "시작 메뉴, 시스템 트레이, Plasma 팝업 및 선택적으로 패널과 도구 설명에 적용됩니다. Darkly-rim에만 저장되며 다른 Plasma 테마에는 영향을 주지 않습니다."
+
+msgid "Normal State (No Maximized Window)"
+msgstr "일반 상태 (최대화 창 없음)"
+
+msgid "Opacity:"
+msgstr "불투명도:"
+
+msgid "Maximized Window State (Adaptive)"
+msgstr "창 최대화 상태 (자동 전환)"
+
+msgid "Use different opacity when a window is maximized"
+msgstr "창이 최대화되었을 때 다른 불투명도 사용"
+
+msgid "Automatically switch Start Menu, System Tray, and Panel opacity when a window is maximized or touches the panel (keeps Gaussian blur behind)."
+msgstr "창이 최대화되거나 패널에 닿을 때 시작 메뉴, 시스템 트레이, 패널의 불투명도를 자동으로 전환합니다(배경 가우시안 블러 유지)."
+
+msgid "Maximized opacity:"
+msgstr "최대화 시 불투명도:"
+
+msgid "Options && Scope"
+msgstr "옵션 && 적용 범위"
+
+msgid "Enable background contrast effect (improves text readability)"
+msgstr "배경 대비 효과 사용 (텍스트 가독성 향상)"
+
+msgid "Apply to Panel"
+msgstr "패널에 적용"
+
+msgid "Apply to Tooltips"
+msgstr "도구 설명에 적용"
+
+msgid "Background Blur Strength (KWin Global Setting)"
+msgstr "배경 흐림 강도 (KWin 전역 설정)"
+
+msgid "Blur strength:"
+msgstr "흐림 강도:"
+
+msgid "Adjusts KWin's global Blur effect strength (1–15). Only written to kwinrc when you change this slider."
+msgstr "KWin의 전역 흐림 효과 강도(1–15)를 조절합니다. 이 슬라이더를 변경할 때만 kwinrc에 기록됩니다."

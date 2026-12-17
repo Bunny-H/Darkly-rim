@@ -103,8 +103,8 @@ ForegroundPositive=36,173,89
 ForegroundVisited=115,115,158
 
 [General]
-ColorScheme=Darkly
-Name=Darkly
+ColorScheme=Darkly-rim
+Name=Darkly-rim
 shadeSortColumn=true
 
 [KDE]

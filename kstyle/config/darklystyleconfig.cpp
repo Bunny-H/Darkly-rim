@@ -22,8 +22,10 @@
 
 #include "../config-darkly.h"
 #include "../darkly.h"
+#include "darklyplasmathemehelper.h"
 #include "darklystyleconfigdata.h"
 #include "darklystyleversion.h"
+#include <KLocalizedString>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QFontMetrics>
@@ -31,7 +33,6 @@
 #include <QProcess>
 #include <QStandardPaths>
 #include <QVersionNumber>
-#include <KLocalizedString>
 
 extern "C" {
 Q_DECL_EXPORT QWidget *allocate_kstyle_config(QWidget *parent)
@@ -154,6 +155,25 @@ StyleConfig::StyleConfig(QWidget *parent)
     connect(_fullOutline, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
     connect(_noOutline, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
     connect(_terminalInactiveTint, &KColorButton::changed, this, &StyleConfig::updateChanged);
+
+    // Plasma theme transparency & Gaussian blur controls
+    connect(_plasmaThemeTransparencyEnabled, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+    connect(_plasmaThemeNormalOpacity, &QAbstractSlider::valueChanged, this, &StyleConfig::updateChanged);
+    connect(_plasmaThemeNormalOpacity, SIGNAL(valueChanged(int)), _plasmaThemeNormalOpacitySpinBox, SLOT(setValue(int)));
+    connect(_plasmaThemeNormalOpacitySpinBox, SIGNAL(valueChanged(int)), _plasmaThemeNormalOpacity, SLOT(setValue(int)));
+
+    connect(_plasmaThemeAdaptiveEnabled, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+    connect(_plasmaThemeMaximizedOpacity, &QAbstractSlider::valueChanged, this, &StyleConfig::updateChanged);
+    connect(_plasmaThemeMaximizedOpacity, SIGNAL(valueChanged(int)), _plasmaThemeMaximizedOpacitySpinBox, SLOT(setValue(int)));
+    connect(_plasmaThemeMaximizedOpacitySpinBox, SIGNAL(valueChanged(int)), _plasmaThemeMaximizedOpacity, SLOT(setValue(int)));
+
+    connect(_plasmaThemeContrastEnabled, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+    connect(_plasmaThemeApplyToPanel, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+    connect(_plasmaThemeApplyToTooltips, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+
+    connect(_plasmaKWinBlurStrength, &QAbstractSlider::valueChanged, this, &StyleConfig::updateChanged);
+    connect(_plasmaKWinBlurStrength, SIGNAL(valueChanged(int)), _plasmaKWinBlurStrengthSpinBox, SLOT(setValue(int)));
+    connect(_plasmaKWinBlurStrengthSpinBox, SIGNAL(valueChanged(int)), _plasmaKWinBlurStrength, SLOT(setValue(int)));
 }
 
 //__________________________________________________________________
@@ -214,11 +234,37 @@ void StyleConfig::save()
     StyleConfigData::setNoOutline(_noOutline->isChecked());
     StyleConfigData::setTerminalInactiveTint(_terminalInactiveTint->color());
 
+    StyleConfigData::setPlasmaThemeTransparencyEnabled(_plasmaThemeTransparencyEnabled->isChecked());
+    StyleConfigData::setPlasmaThemeNormalOpacity(_plasmaThemeNormalOpacity->value());
+    StyleConfigData::setPlasmaThemeAdaptiveEnabled(_plasmaThemeAdaptiveEnabled->isChecked());
+    StyleConfigData::setPlasmaThemeMaximizedOpacity(_plasmaThemeMaximizedOpacity->value());
+    StyleConfigData::setPlasmaThemeContrastEnabled(_plasmaThemeContrastEnabled->isChecked());
+    StyleConfigData::setPlasmaThemeApplyToPanel(_plasmaThemeApplyToPanel->isChecked());
+    StyleConfigData::setPlasmaThemeApplyToTooltips(_plasmaThemeApplyToTooltips->isChecked());
+
     StyleConfigData::self()->save();
+
+    // Generate or clean up user-scoped Darkly-rim Plasma desktoptheme overrides
+    PlasmaThemeOptions plasmaOptions;
+    plasmaOptions.enabled = _plasmaThemeTransparencyEnabled->isChecked();
+    plasmaOptions.normalOpacity = _plasmaThemeNormalOpacity->value();
+    plasmaOptions.adaptiveEnabled = _plasmaThemeAdaptiveEnabled->isChecked();
+    plasmaOptions.maximizedOpacity = _plasmaThemeMaximizedOpacity->value();
+    plasmaOptions.contrastEnabled = _plasmaThemeContrastEnabled->isChecked();
+    plasmaOptions.applyToPanel = _plasmaThemeApplyToPanel->isChecked();
+    plasmaOptions.applyToTooltips = _plasmaThemeApplyToTooltips->isChecked();
+    PlasmaThemeHelper::applyAndReload(plasmaOptions);
+
+    // Only write KWin's global BlurStrength when the user explicitly modified the slider
+    if (_plasmaKWinBlurStrength->value() != _initialKWinBlurStrength) {
+        if (PlasmaThemeHelper::applyKWinBlurStrength(_plasmaKWinBlurStrength->value())) {
+            _initialKWinBlurStrength = _plasmaKWinBlurStrength->value();
+        }
+    }
 
     // emit dbus signal
     QDBusMessage message(
-        QDBusMessage::createSignal(QStringLiteral("/DarklyStyle"), QStringLiteral("org.kde.Darkly.Style"), QStringLiteral("reparseConfiguration")));
+        QDBusMessage::createSignal(QStringLiteral("/DarklyRimStyle"), QStringLiteral("org.kde.DarklyRim.Style"), QStringLiteral("reparseConfiguration")));
     QDBusConnection::sessionBus().send(message);
 }
 
@@ -357,7 +403,24 @@ void StyleConfig::updateChanged()
         modified = true;
     else if (_terminalInactiveTint->color() != StyleConfigData::terminalInactiveTint())
         modified = true;
+    else if (_plasmaThemeTransparencyEnabled->isChecked() != StyleConfigData::plasmaThemeTransparencyEnabled())
+        modified = true;
+    else if (_plasmaThemeNormalOpacity->value() != StyleConfigData::plasmaThemeNormalOpacity())
+        modified = true;
+    else if (_plasmaThemeAdaptiveEnabled->isChecked() != StyleConfigData::plasmaThemeAdaptiveEnabled())
+        modified = true;
+    else if (_plasmaThemeMaximizedOpacity->value() != StyleConfigData::plasmaThemeMaximizedOpacity())
+        modified = true;
+    else if (_plasmaThemeContrastEnabled->isChecked() != StyleConfigData::plasmaThemeContrastEnabled())
+        modified = true;
+    else if (_plasmaThemeApplyToPanel->isChecked() != StyleConfigData::plasmaThemeApplyToPanel())
+        modified = true;
+    else if (_plasmaThemeApplyToTooltips->isChecked() != StyleConfigData::plasmaThemeApplyToTooltips())
+        modified = true;
+    else if (_plasmaKWinBlurStrength->value() != _initialKWinBlurStrength)
+        modified = true;
 
+    updatePlasmaControlsState();
 
     if (_shadowSize->currentIndex() == 0) {
         _shadowColor->setEnabled(false);
@@ -493,6 +556,35 @@ void StyleConfig::load()
     _versionNumber->setText(DARKLY_VERSION_STRING);
     _tabsHeight->setValue(StyleConfigData::tabsHeight());
     _terminalInactiveTint->setColor(StyleConfigData::terminalInactiveTint());
+
+    _plasmaThemeTransparencyEnabled->setChecked(StyleConfigData::plasmaThemeTransparencyEnabled());
+    _plasmaThemeNormalOpacity->setValue(StyleConfigData::plasmaThemeNormalOpacity());
+    _plasmaThemeNormalOpacitySpinBox->setValue(StyleConfigData::plasmaThemeNormalOpacity());
+    _plasmaThemeAdaptiveEnabled->setChecked(StyleConfigData::plasmaThemeAdaptiveEnabled());
+    _plasmaThemeMaximizedOpacity->setValue(StyleConfigData::plasmaThemeMaximizedOpacity());
+    _plasmaThemeMaximizedOpacitySpinBox->setValue(StyleConfigData::plasmaThemeMaximizedOpacity());
+    _plasmaThemeContrastEnabled->setChecked(StyleConfigData::plasmaThemeContrastEnabled());
+    _plasmaThemeApplyToPanel->setChecked(StyleConfigData::plasmaThemeApplyToPanel());
+    _plasmaThemeApplyToTooltips->setChecked(StyleConfigData::plasmaThemeApplyToTooltips());
+
+    _initialKWinBlurStrength = PlasmaThemeHelper::readKWinBlurStrength();
+    _plasmaKWinBlurStrength->setValue(_initialKWinBlurStrength);
+    _plasmaKWinBlurStrengthSpinBox->setValue(_initialKWinBlurStrength);
+
+    updatePlasmaControlsState();
 }
 
+//__________________________________________________________________
+void StyleConfig::updatePlasmaControlsState()
+{
+    const bool enabled = _plasmaThemeTransparencyEnabled->isChecked();
+    _plasmaNormalGroup->setEnabled(enabled);
+    _plasmaAdaptiveGroup->setEnabled(enabled);
+    _plasmaDetailsGroup->setEnabled(enabled);
+
+    const bool adaptiveOn = _plasmaThemeAdaptiveEnabled->isChecked();
+    _plasmaThemeMaximizedOpacityLabel->setEnabled(adaptiveOn);
+    _plasmaThemeMaximizedOpacity->setEnabled(adaptiveOn);
+    _plasmaThemeMaximizedOpacitySpinBox->setEnabled(adaptiveOn);
+}
 }

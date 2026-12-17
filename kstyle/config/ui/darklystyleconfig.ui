@@ -1969,6 +1969,295 @@
        </widget>
       </widget>
      </widget>
+     <widget class="QWidget" name="Plasma">
+      <attribute name="title">
+       <string>Plasma</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="plasmaTabLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>13</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>13</number>
+       </property>
+       <property name="bottomMargin">
+        <number>13</number>
+       </property>
+       <item>
+        <widget class="QCheckBox" name="_plasmaThemeTransparencyEnabled">
+         <property name="toolTip">
+          <string>Applies to Start Menu, System Tray, Plasma popups, and optionally panels and tooltips. Overrides are stored only for Darkly-rim and never affect other Plasma themes.</string>
+         </property>
+         <property name="text">
+          <string>Enable transparency and Gaussian blur for Darkly-rim Plasma theme</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="_plasmaNormalGroup">
+         <property name="title">
+          <string>Normal State (No Maximized Window)</string>
+         </property>
+         <layout class="QGridLayout" name="plasmaNormalGridLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="_plasmaThemeNormalOpacityLabel">
+            <property name="text">
+             <string>Opacity:</string>
+            </property>
+            <property name="buddy">
+             <cstring>_plasmaThemeNormalOpacity</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSlider" name="_plasmaThemeNormalOpacity">
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="value">
+             <number>68</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="tickPosition">
+             <enum>QSlider::TickPosition::TicksBelow</enum>
+            </property>
+            <property name="tickInterval">
+             <number>10</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QSpinBox" name="_plasmaThemeNormalOpacitySpinBox">
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignCenter</set>
+            </property>
+            <property name="suffix">
+             <string notr="true">%</string>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="value">
+             <number>68</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="_plasmaAdaptiveGroup">
+         <property name="title">
+          <string>Maximized Window State (Adaptive)</string>
+         </property>
+         <layout class="QGridLayout" name="plasmaAdaptiveGridLayout">
+          <item row="0" column="0" colspan="3">
+           <widget class="QCheckBox" name="_plasmaThemeAdaptiveEnabled">
+            <property name="toolTip">
+             <string>Automatically switch Start Menu, System Tray, and Panel opacity when a window is maximized or touches the panel (keeps Gaussian blur behind).</string>
+            </property>
+            <property name="text">
+             <string>Use different opacity when a window is maximized</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="_plasmaThemeMaximizedOpacityLabel">
+            <property name="text">
+             <string>Maximized opacity:</string>
+            </property>
+            <property name="buddy">
+             <cstring>_plasmaThemeMaximizedOpacity</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSlider" name="_plasmaThemeMaximizedOpacity">
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="value">
+             <number>86</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="tickPosition">
+             <enum>QSlider::TickPosition::TicksBelow</enum>
+            </property>
+            <property name="tickInterval">
+             <number>10</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QSpinBox" name="_plasmaThemeMaximizedOpacitySpinBox">
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignCenter</set>
+            </property>
+            <property name="suffix">
+             <string notr="true">%</string>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="value">
+             <number>86</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="_plasmaDetailsGroup">
+         <property name="title">
+          <string>Options &amp;&amp; Scope</string>
+         </property>
+         <layout class="QGridLayout" name="plasmaDetailsGridLayout">
+          <item row="0" column="0" colspan="3">
+           <widget class="QCheckBox" name="_plasmaThemeContrastEnabled">
+            <property name="text">
+             <string>Enable background contrast effect (improves text readability)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="3">
+           <layout class="QHBoxLayout" name="plasmaScopeLayout">
+            <item>
+             <widget class="QCheckBox" name="_plasmaThemeApplyToPanel">
+              <property name="text">
+               <string>Apply to Panel</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="_plasmaThemeApplyToTooltips">
+              <property name="text">
+               <string>Apply to Tooltips</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="plasmaScopeSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="_plasmaKWinBlurGroup">
+         <property name="title">
+          <string>Background Blur Strength (KWin Global Setting)</string>
+         </property>
+         <layout class="QGridLayout" name="plasmaKWinBlurGridLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="_plasmaKWinBlurLabel">
+            <property name="text">
+             <string>Blur strength:</string>
+            </property>
+            <property name="buddy">
+             <cstring>_plasmaKWinBlurStrength</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSlider" name="_plasmaKWinBlurStrength">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>15</number>
+            </property>
+            <property name="value">
+             <number>5</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="tickPosition">
+             <enum>QSlider::TickPosition::TicksBelow</enum>
+            </property>
+            <property name="tickInterval">
+             <number>1</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QSpinBox" name="_plasmaKWinBlurStrengthSpinBox">
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignCenter</set>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>15</number>
+            </property>
+            <property name="value">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="3">
+           <widget class="QLabel" name="_plasmaKWinBlurNote">
+            <property name="text">
+             <string>Adjusts KWin's global Blur effect strength (1–15). Only written to kwinrc when you change this slider.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="plasmaVerticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </item>
   </layout>

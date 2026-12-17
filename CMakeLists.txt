@@ -107,7 +107,7 @@ function(build_qt6)
 
     option(WITH_DECORATIONS "Build Darkly window decorations for KWin" ON)
 
-    find_package(Qt6 ${QT_MIN_VERSION} REQUIRED CONFIG COMPONENTS Widgets DBus)
+    find_package(Qt6 ${QT_MIN_VERSION} REQUIRED CONFIG COMPONENTS Widgets DBus Xml)
     find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
             CoreAddons
             ColorScheme
@@ -175,23 +175,23 @@ function(build_qt6)
     # create a Config.cmake and a ConfigVersion.cmake file and install them
     include(ECMSetupVersion)
     ecm_setup_version(${PROJECT_VERSION} VARIABLE_PREFIX DARKLY
-                    PACKAGE_VERSION_FILE "${CMAKE_CURRENT_BINARY_DIR}/DarklyConfigVersion.cmake"
+                    PACKAGE_VERSION_FILE "${CMAKE_CURRENT_BINARY_DIR}/DarklyRimConfigVersion.cmake"
                     VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/kstyle6/config/darklystyleversion.h"
     )
 
 
 
-    set(CMAKECONFIG_INSTALL_DIR "${KDE_INSTALL_CMAKEPACKAGEDIR}/Darkly")
+    set(CMAKECONFIG_INSTALL_DIR "${KDE_INSTALL_CMAKEPACKAGEDIR}/DarklyRim")
 
     if (NOT FOR_FLATPAK)
         configure_package_config_file("${CMAKE_CURRENT_SOURCE_DIR}/DarklyConfig.cmake.in"
-                                        "${CMAKE_CURRENT_BINARY_DIR}/DarklyConfig.cmake"
+                                        "${CMAKE_CURRENT_BINARY_DIR}/DarklyRimConfig.cmake"
                                         PATH_VARS KDE_INSTALL_FULL_DATADIR
                                         INSTALL_DESTINATION  ${CMAKECONFIG_INSTALL_DIR}
                                     )
 
-        install(FILES  "${CMAKE_CURRENT_BINARY_DIR}/DarklyConfig.cmake"
-                        "${CMAKE_CURRENT_BINARY_DIR}/DarklyConfigVersion.cmake"
+        install(FILES  "${CMAKE_CURRENT_BINARY_DIR}/DarklyRimConfig.cmake"
+                        "${CMAKE_CURRENT_BINARY_DIR}/DarklyRimConfigVersion.cmake"
                     DESTINATION "${CMAKECONFIG_INSTALL_DIR}"
                     COMPONENT Devel
                 )

@@ -199,15 +199,15 @@ Style::Style()
     // use DBus connection to update on darkly configuration change
     auto dbus = QDBusConnection::sessionBus();
     dbus.connect(QString(),
-                 QStringLiteral("/DarklyStyle"),
-                 QStringLiteral("org.kde.Darkly.Style"),
+                 QStringLiteral("/DarklyRimStyle"),
+                 QStringLiteral("org.kde.DarklyRim.Style"),
                  QStringLiteral("reparseConfiguration"),
                  this,
                  SLOT(configurationChanged()));
 
     dbus.connect(QString(),
-                 QStringLiteral("/DarklyDecoration"),
-                 QStringLiteral("org.kde.Darkly.Style"),
+                 QStringLiteral("/DarklyRimDecoration"),
+                 QStringLiteral("org.kde.DarklyRim.Style"),
                  QStringLiteral("reparseConfiguration"),
                  this,
                  SLOT(configurationChanged()));
@@ -246,9 +246,7 @@ template struct Rob<QStyle_setName, &QStyle::setName>;
 
 void Style::updateDolphinSelectionStyle()
 {
-    const QString name = (_isDolphin && StyleConfigData::newDolphinSelectionStyle())
-        ? QStringLiteral("breeze")
-        : QStringLiteral("darkly");
+    const QString name = (_isDolphin && StyleConfigData::newDolphinSelectionStyle()) ? QStringLiteral("breeze") : QStringLiteral("darkly-rim");
     setObjectName(name);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     auto setNameFunc = get(QStyle_setName());

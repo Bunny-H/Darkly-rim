@@ -1,4 +1,4 @@
-add_definitions(-DTRANSLATION_DOMAIN="darkly_kwin_deco")
+add_definitions(-DTRANSLATION_DOMAIN="darkly_rim_kwin_deco")
 
 ################# configuration #################
 configure_file(config-darkly.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-darkly.h )
@@ -23,7 +23,7 @@ add_library(darklydecoration MODULE
     ${darklydecoration_config_PART_FORMS_HEADERS})
 
 set_target_properties(darklydecoration PROPERTIES
-    OUTPUT_NAME org.kde.darkly
+    OUTPUT_NAME org.kde.darkly-rim
 )
 
 target_link_libraries(darklydecoration
@@ -40,5 +40,5 @@ target_link_libraries(darklydecoration
         KDecoration3::KDecoration
 )
 install(TARGETS darklydecoration DESTINATION ${KDE_INSTALL_PLUGINDIR}/${KDECORATION_PLUGIN_DIR})
-install(FILES config/darklydecorationconfig.desktop DESTINATION  ${KDE_INSTALL_DATADIR}/kservices6)
+install(FILES config/darklyrimdecorationconfig.desktop DESTINATION  ${KDE_INSTALL_DATADIR}/kservices6)
 add_subdirectory(config)
