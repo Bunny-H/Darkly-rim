@@ -10,7 +10,7 @@
 
 ## Darkly-rim 新增特性
 
-- **与原版 `Darkly` 干净并存**：所有插件、配置模块、Plasma 主题、配色方案、配置文件（`~/.config/darkly-rimrc`）、D-Bus 通道与启动器（`darkly-rim-settings6`）全部独立为 `Darkly-rim` / `darkly-rim`，无需卸载原版 `Darkly`，可在系统设置中同时保留并自由切换。
+- **与原版 `Darkly` 干净并存**：所有插件（含 KWin 特效 `darklyRimFloatingTitlebar.so`）、配置模块、Plasma 主题、配色方案、配置文件（`~/.config/darkly-rimrc`）、D-Bus 通道与启动器（`darkly-rim-settings6`）全部独立为 `Darkly-rim` / `darkly-rim`，无需卸载原版 `Darkly`，可在系统设置中同时保留并自由切换。
 - **Plasma 透明与自适应高斯模糊**：在 **系统设置 → 颜色和主题 → 应用程序风格 → Darkly-rim 配置 → Plasma**（或直接运行 `darkly-rim-settings6`）中可自由配置：
   - 一键启用 **开始菜单、状态与通知（所有 Plasma 弹窗）**，以及可选的 **任务栏面板** 与 **悬浮提示框** 的透明与高斯模糊效果
   - **双态自适应不透明度切换**：支持无窗口最大化时使用较通透的高斯模糊，有窗口最大化时自动切换为另一套不透明度（保留背景高斯模糊，或按需拉到 100% 不透明）
@@ -34,6 +34,7 @@
 ## 环境要求
 
 - KDE Plasma 6，且 **KDecoration3 >= 6.6.0**（用于 `KDecoration3::BorderOutline` 轮廓接口；更低版本仍可编译，但「轮廓」设置页会自动禁用）。
+- **KWin >= 6.7**（可选，用于编译悬浮标题栏 KWin 特效；旧版 KWin 可传入 `-DWITH_KWIN_EFFECT=OFF` 关闭）。
 - Qt6 / KDE Frameworks 6 编译依赖（与原版 Darkly 一致）。
 
 ---

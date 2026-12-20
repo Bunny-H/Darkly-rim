@@ -37,7 +37,8 @@ jobs:
           pacman -Syu --noconfirm
           pacman -S --noconfirm --needed base-devel git cmake extra-cmake-modules \
             kdecoration qt6-declarative kcoreaddons kcmutils kcolorscheme kconfig \
-            kguiaddons kiconthemes kwindowsystem frameworkintegration libplasma
+            kguiaddons kiconthemes kwindowsystem frameworkintegration libplasma \
+            kwin vulkan-headers
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -73,7 +74,8 @@ jobs:
             kf6-kcoreaddons-devel kf6-kguiaddons-devel kf6-ki18n-devel \
             kf6-kiconthemes-devel kf6-kwindowsystem-devel kf6-kirigami-devel \
             kf6-kcmutils-devel kf6-frameworkintegration-devel \
-            qt6-qtbase-devel qt6-qtdeclarative-devel "cmake(Plasma)"
+            qt6-qtbase-devel qt6-qtdeclarative-devel "cmake(Plasma)" \
+            libdrm-devel vulkan-headers vulkan-loader-devel wayland-devel
       - uses: actions/checkout@v4
       - name: Build Fedora .rpm package
         run: |
@@ -114,7 +116,8 @@ jobs:
             kf6-kconfigwidgets-devel kf6-kcoreaddons-devel kf6-kguiaddons-devel \
             kf6-ki18n-devel kf6-kiconthemes-devel kf6-kwindowsystem-devel \
             kf6-kirigami-devel kf6-kcmutils-devel kf6-frameworkintegration-devel \
-            libplasma6-devel qt6-base-devel qt6-declarative-devel qt6-quickwidgets-devel
+            libplasma6-devel qt6-base-devel qt6-declarative-devel qt6-quickwidgets-devel \
+            kwin6-devel libdrm-devel libepoxy-devel vulkan-devel wayland-devel
       - uses: actions/checkout@v4
       - name: Build openSUSE Tumbleweed .rpm package
         run: |
@@ -165,18 +168,27 @@ jobs:
             libkf6coreaddons-dev libkf6colorscheme-dev libkf6config-dev \
             libkf6configwidgets-dev libkf6guiaddons-dev libkf6i18n-dev \
             libkf6iconthemes-dev libkf6windowsystem-dev libkf6kcmutils-dev \
-            libkf6style-dev libkirigami-dev
+            libkf6style-dev libkirigami-dev \
+            kwin-dev libdrm-dev libvulkan-dev libwayland-dev
       - uses: actions/checkout@v4
       - name: Build .deb package
         run: |
-          cmake -B build -S . \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_QT6=ON \
-            -DBUILD_QT5=OFF \
-            -DBUILD_TESTING=OFF \
-            -DBUILD_DEBS=ON \
-            -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+          cmake_opts=(
+            -B build -S .
+            -DCMAKE_BUILD_TYPE=Release
+            -DBUILD_QT6=ON
+            -DBUILD_QT5=OFF
+            -DBUILD_TESTING=OFF
+            -DBUILD_DEBS=ON
+            -DKDE_INSTALL_USE_QT_SYS_PATHS=ON
             -Wno-dev
+          )
+          kwin_version=$(dpkg-query -W -f='${source:Upstream-Version}' kwin-dev)
+          if dpkg --compare-versions "$kwin_version" lt 6.7; then
+            echo "KWin $kwin_version is too old, building without the KWin effect"
+            cmake_opts+=(-DWITH_KWIN_EFFECT=OFF)
+          fi
+          cmake "${cmake_opts[@]}"
           cmake --build build -j"$(nproc)"
           (cd build && cpack -G DEB -V -DCPACK_THREADS="$(nproc)")
           deb_file=$(find packages -maxdepth 1 -name 'darkly-rim-*.deb' | head -n 1)

@@ -10,7 +10,7 @@ English | [简体中文](README_zh.md)
 
 ## What's Added in Darkly-rim
 
-- **Clean Side-by-Side Coexistence with Upstream `Darkly`**: Installs under its own `Darkly-rim` / `darkly-rim` identifiers (`styles/darkly-rim6.so`, `org.kde.darkly-rim.so`, Plasma theme `darkly-rim`, color scheme `Darkly-rim`, launcher `darkly-rim-settings6`, config `~/.config/darkly-rimrc`, and dedicated D-Bus channels). You can install both upstream `Darkly` and `Darkly-rim` at the same time with zero file or config conflicts.
+- **Clean Side-by-Side Coexistence with Upstream `Darkly`**: Installs under its own `Darkly-rim` / `darkly-rim` identifiers (`styles/darkly-rim6.so`, `org.kde.darkly-rim.so`, KWin effect `darklyRimFloatingTitlebar.so`, Plasma theme `darkly-rim`, color scheme `Darkly-rim`, launcher `darkly-rim-settings6`, config `~/.config/darkly-rimrc`, and dedicated D-Bus channels). You can install both upstream `Darkly` and `Darkly-rim` at the same time with zero file or config conflicts.
 - **Configurable Plasma Transparency & Adaptive Gaussian Blur**: Open **System Settings → Colors & Themes → Application Style → Darkly-rim → Configure → Plasma** (or run `darkly-rim-settings6`) to customize the `Darkly-rim` Plasma theme:
   - Toggle transparency and Gaussian blur for **Start Menu (Kickoff)**, **System Tray**, **Plasma popups**, and optionally **Panel** and **Tooltips**
   - **Adaptive maximized opacity**: set a lighter translucent Gaussian blur when no window is maximized, and automatically switch to a separate opacity (still keeping Gaussian blur behind, or 100% opaque if desired) when a window is maximized
@@ -34,6 +34,7 @@ English | [简体中文](README_zh.md)
 ## Requirements
 
 - KDE Plasma 6 with **KDecoration3 >= 6.6.0** (required for `KDecoration3::BorderOutline`; older versions compile with the Outline tab disabled).
+- **KWin >= 6.7** (optional, required to build the floating titlebar KWin effect; pass `-DWITH_KWIN_EFFECT=OFF` on older KWin versions).
 - Qt6 / KDE Frameworks 6 build dependencies (same as upstream Darkly).
 
 ---

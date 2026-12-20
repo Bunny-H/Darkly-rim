@@ -15,6 +15,8 @@ rm -f /usr/bin/darkly-rim-settings6
 rm -f /usr/share/icons/hicolor/scalable/apps/darkly-rim-settings.svgz
 rm -f /usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.darkly-rim.so*
 rm -f /usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.darkly-rim.so*
+rm -f /usr/lib/qt6/plugins/kwin/effects/plugins/darklyRimFloatingTitlebar.so*
+rm -f /usr/lib64/qt6/plugins/kwin/effects/plugins/darklyRimFloatingTitlebar.so*
 rm -f /usr/share/kservices6/darklyrimdecorationconfig.desktop
 rm -f /usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_darklyrimdecoration.so*
 rm -f /usr/lib64/qt6/plugins/org.kde.kdecoration3.kcm/kcm_darklyrimdecoration.so*

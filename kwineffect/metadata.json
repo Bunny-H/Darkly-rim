@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Makes the floating titlebar option in Darkly-rim work in newer Plasma versions",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Darkly-rim Floating Titlebar"
+    }
+}

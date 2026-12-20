@@ -20,7 +20,7 @@ depends=(
     'frameworkintegration'
     'libplasma'
 )
-makedepends=('cmake' 'extra-cmake-modules' 'git')
+makedepends=('cmake' 'extra-cmake-modules' 'git' 'kwin' 'vulkan-headers')
 provides=('darkly-rim')
 conflicts=('darkly-rim')
 options=('!debug')
