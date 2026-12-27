@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="svg2"
+   version="1.1"
+   width="120"
+   height="60"
+   viewBox="0 0 120 60"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <style
+       id="current-color-scheme"
+       type="text/css">
+        .ColorScheme-Text {
+            color:#eff0f1;
+            stop-color:#eff0f1;
+        }
+        .ColorScheme-Background {
+            color:#22252a;
+            stop-color:#22252a;
+        }
+        .ColorScheme-ViewBackground {
+            color:#1b1e23;
+            stop-color:#1b1e23;
+        }
+        .ColorScheme-Frame {
+            color:#616569;
+            stop-color:#616569;
+        }
+    </style>
+
+    <!-- Soft top-down glass highlight gradient for header (seamless across 9-patch bands) -->
+    <linearGradient
+       id="header-top-grad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0%"
+         class="ColorScheme-Text"
+         stop-opacity="0.09" />
+      <stop
+         offset="100%"
+         class="ColorScheme-Text"
+         stop-opacity="0.072" />
+    </linearGradient>
+
+    <linearGradient
+       id="header-mid-grad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0%"
+         class="ColorScheme-Text"
+         stop-opacity="0.072" />
+      <stop
+         offset="100%"
+         class="ColorScheme-Text"
+         stop-opacity="0.022" />
+    </linearGradient>
+
+    <linearGradient
+       id="header-bot-grad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0%"
+         class="ColorScheme-Text"
+         stop-opacity="0.022" />
+      <stop
+         offset="100%"
+         class="ColorScheme-Text"
+         stop-opacity="0.015" />
+    </linearGradient>
+
+    <!-- Mirrored soft glass gradient for footer -->
+    <linearGradient
+       id="footer-top-grad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0%"
+         class="ColorScheme-Text"
+         stop-opacity="0.015" />
+      <stop
+         offset="100%"
+         class="ColorScheme-Text"
+         stop-opacity="0.024" />
+    </linearGradient>
+
+    <linearGradient
+       id="footer-mid-grad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0%"
+         class="ColorScheme-Text"
+         stop-opacity="0.024" />
+      <stop
+         offset="100%"
+         class="ColorScheme-Text"
+         stop-opacity="0.068" />
+    </linearGradient>
+
+    <linearGradient
+       id="footer-bot-grad"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0%"
+         class="ColorScheme-Text"
+         stop-opacity="0.068" />
+      <stop
+         offset="100%"
+         class="ColorScheme-Text"
+         stop-opacity="0.082" />
+    </linearGradient>
+  </defs>
+
+  <rect
+     id="hint-stretch-borders"
+     x="0"
+     y="0"
+     width="4"
+     height="4"
+     style="fill:#ff00ff;opacity:0.6" />
+
+  <!-- ==================== HEADER (x: 10..54, y: 8..52) ==================== -->
+  <g id="header-topleft">
+    <path
+       d="M 10,14 H 16 V 8 C 12,8 10,10 10,14 Z"
+       style="fill:url(#header-top-grad)" />
+  </g>
+
+  <g id="header-top">
+    <rect
+       x="16"
+       y="8"
+       width="32"
+       height="6"
+       style="fill:url(#header-top-grad)" />
+  </g>
+
+  <g id="header-topright">
+    <path
+       d="M 48,8 V 14 H 54 C 54,10 52,8 48,8 Z"
+       style="fill:url(#header-top-grad)" />
+  </g>
+
+  <g id="header-left">
+    <rect
+       x="10"
+       y="14"
+       width="6"
+       height="32"
+       style="fill:url(#header-mid-grad)" />
+  </g>
+
+  <g id="header-center">
+    <rect
+       x="16"
+       y="14"
+       width="32"
+       height="32"
+       style="fill:url(#header-mid-grad)" />
+  </g>
+
+  <g id="header-right">
+    <rect
+       x="48"
+       y="14"
+       width="6"
+       height="32"
+       style="fill:url(#header-mid-grad)" />
+  </g>
+
+  <!-- Bottom 6px: 4px gradient tail + 2px recessed progress track -->
+  <g id="header-bottomleft">
+    <rect
+       x="10"
+       y="46"
+       width="6"
+       height="4"
+       style="fill:url(#header-bot-grad)" />
+    <rect
+       x="10"
+       y="50"
+       width="6"
+       height="2"
+       class="ColorScheme-Text"
+       style="fill:currentColor;opacity:0.14" />
+    <rect
+       x="10"
+       y="50"
+       width="6"
+       height="1"
+       style="fill:#000000;opacity:0.22" />
+  </g>
+
+  <g id="header-bottom">
+    <rect
+       x="16"
+       y="46"
+       width="32"
+       height="4"
+       style="fill:url(#header-bot-grad)" />
+    <rect
+       x="16"
+       y="50"
+       width="32"
+       height="2"
+       class="ColorScheme-Text"
+       style="fill:currentColor;opacity:0.14" />
+    <rect
+       x="16"
+       y="50"
+       width="32"
+       height="1"
+       style="fill:#000000;opacity:0.22" />
+  </g>
+
+  <g id="header-bottomright">
+    <rect
+       x="48"
+       y="46"
+       width="6"
+       height="4"
+       style="fill:url(#header-bot-grad)" />
+    <rect
+       x="48"
+       y="50"
+       width="6"
+       height="2"
+       class="ColorScheme-Text"
+       style="fill:currentColor;opacity:0.14" />
+    <rect
+       x="48"
+       y="50"
+       width="6"
+       height="1"
+       style="fill:#000000;opacity:0.22" />
+  </g>
+
+  <!-- ==================== FOOTER (x: 64..108, y: 8..52) ==================== -->
+  <g id="footer-topleft">
+    <rect
+       x="64"
+       y="8"
+       width="6"
+       height="1"
+       class="ColorScheme-Text"
+       style="fill:currentColor;opacity:0.14" />
+    <rect
+       x="64"
+       y="9"
+       width="6"
+       height="5"
+       style="fill:url(#footer-top-grad)" />
+  </g>
+
+  <g id="footer-top">
+    <rect
+       x="70"
+       y="8"
+       width="32"
+       height="1"
+       class="ColorScheme-Text"
+       style="fill:currentColor;opacity:0.14" />
+    <rect
+       x="70"
+       y="9"
+       width="32"
+       height="5"
+       style="fill:url(#footer-top-grad)" />
+  </g>
+
+  <g id="footer-topright">
+    <rect
+       x="102"
+       y="8"
+       width="6"
+       height="1"
+       class="ColorScheme-Text"
+       style="fill:currentColor;opacity:0.14" />
+    <rect
+       x="102"
+       y="9"
+       width="6"
+       height="5"
+       style="fill:url(#footer-top-grad)" />
+  </g>
+
+  <g id="footer-left">
+    <rect
+       x="64"
+       y="14"
+       width="6"
+       height="32"
+       style="fill:url(#footer-mid-grad)" />
+  </g>
+
+  <g id="footer-center">
+    <rect
+       x="70"
+       y="14"
+       width="32"
+       height="32"
+       style="fill:url(#footer-mid-grad)" />
+  </g>
+
+  <g id="footer-right">
+    <rect
+       x="102"
+       y="14"
+       width="6"
+       height="32"
+       style="fill:url(#footer-mid-grad)" />
+  </g>
+
+  <g id="footer-bottomleft">
+    <path
+       d="M 64,46 H 70 V 52 C 66,52 64,50 64,46 Z"
+       style="fill:url(#footer-bot-grad)" />
+  </g>
+
+  <g id="footer-bottom">
+    <rect
+       x="70"
+       y="46"
+       width="32"
+       height="6"
+       style="fill:url(#footer-bot-grad)" />
+  </g>
+
+  <g id="footer-bottomright">
+    <path
+       d="M 102,52 V 46 H 108 C 108,50 106,52 102,52 Z"
+       style="fill:url(#footer-bot-grad)" />
+  </g>
+
+  <!-- ==================== MARGIN HINTS (6px, matching Breeze) ==================== -->
+  <rect
+     id="hint-top-margin"
+     x="30"
+     y="14"
+     width="4"
+     height="6"
+     style="fill:#ff00ff" />
+  <rect
+     id="hint-bottom-margin"
+     x="30"
+     y="40"
+     width="4"
+     height="6"
+     style="fill:#ff00ff" />
+  <rect
+     id="hint-left-margin"
+     x="16"
+     y="28"
+     width="6"
+     height="4"
+     style="fill:#ff00ff" />
+  <rect
+     id="hint-right-margin"
+     x="42"
+     y="28"
+     width="6"
+     height="4"
+     style="fill:#ff00ff" />
+</svg>

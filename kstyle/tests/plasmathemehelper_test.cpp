@@ -39,6 +39,7 @@ private Q_SLOTS:
     void testScopeTogglesAndCleanup();
     void testMetadataSymlinkAndDanglingCleanup();
     void testThemeIsolationAndKWinBlur();
+    void testPlasmoidHeadingSvg();
 };
 
 void PlasmaThemeHelperTest::initTestCase()
@@ -278,6 +279,74 @@ void PlasmaThemeHelperTest::testThemeIsolationAndKWinBlur()
     QCOMPARE(PlasmaThemeHelper::readKWinBlurStrength(kwinrcPath), 15);
     QVERIFY(PlasmaThemeHelper::applyKWinBlurStrength(0, kwinrcPath, false));
     QCOMPARE(PlasmaThemeHelper::readKWinBlurStrength(kwinrcPath), 1);
+}
+
+void PlasmaThemeHelperTest::testPlasmoidHeadingSvg()
+{
+    const QString headingPath = m_sourceDesktopThemeDir + QStringLiteral("/widgets/plasmoidheading.svg");
+    QVERIFY(QFile::exists(headingPath));
+
+    QFile file(headingPath);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const QByteArray raw = file.readAll();
+
+    QDomDocument doc;
+    QVERIFY(doc.setContent(raw));
+
+#ifdef DARKLY_TEST_HAVE_QT_SVG
+    QSvgRenderer renderer(raw);
+    QVERIFY(renderer.isValid());
+
+    const QStringList requiredIds = {
+        QStringLiteral("hint-stretch-borders"), QStringLiteral("hint-top-margin"),    QStringLiteral("hint-bottom-margin"), QStringLiteral("hint-left-margin"),
+        QStringLiteral("hint-right-margin"),    QStringLiteral("header-topleft"),     QStringLiteral("header-top"),         QStringLiteral("header-topright"),
+        QStringLiteral("header-left"),          QStringLiteral("header-center"),      QStringLiteral("header-right"),       QStringLiteral("header-bottomleft"),
+        QStringLiteral("header-bottom"),        QStringLiteral("header-bottomright"), QStringLiteral("footer-topleft"),     QStringLiteral("footer-top"),
+        QStringLiteral("footer-topright"),      QStringLiteral("footer-left"),        QStringLiteral("footer-center"),      QStringLiteral("footer-right"),
+        QStringLiteral("footer-bottomleft"),    QStringLiteral("footer-bottom"),      QStringLiteral("footer-bottomright"),
+    };
+    for (const QString &id : requiredIds) {
+        QVERIFY2(renderer.elementExists(id), qPrintable(QStringLiteral("Missing SVG element: ") + id));
+    }
+
+    // Verify header-top gradient renders bright ColorScheme-Text (#eff0f1), NOT fallback black
+    QImage topImg(32, 6, QImage::Format_ARGB32);
+    topImg.fill(Qt::transparent);
+    {
+        QPainter p(&topImg);
+        renderer.render(&p, QStringLiteral("header-top"), QRectF(0, 0, 32, 6));
+    }
+    const QColor topPx = topImg.pixelColor(16, 0);
+    QVERIFY2(topPx.alpha() > 10 && topPx.alpha() < 40, qPrintable(QStringLiteral("Unexpected top alpha: %1").arg(topPx.alpha())));
+    QVERIFY2(topPx.red() > 200 && topPx.green() > 200 && topPx.blue() > 200,
+             qPrintable(QStringLiteral("Header top gradient did not pick up ColorScheme-Text color: (%1,%2,%3,%4)")
+                            .arg(topPx.red())
+                            .arg(topPx.green())
+                            .arg(topPx.blue())
+                            .arg(topPx.alpha())));
+
+    // Verify header-center fades top -> bottom smoothly
+    QImage midImg(32, 32, QImage::Format_ARGB32);
+    midImg.fill(Qt::transparent);
+    {
+        QPainter p(&midImg);
+        renderer.render(&p, QStringLiteral("header-center"), QRectF(0, 0, 32, 32));
+    }
+    QVERIFY(midImg.pixelColor(16, 0).alpha() > midImg.pixelColor(16, 31).alpha());
+    QVERIFY(midImg.pixelColor(16, 0).red() > 200);
+
+    // Verify header-bottom has 2px recessed track at y=4..5 with crisp bright bottom rim at y=5
+    QImage botImg(32, 6, QImage::Format_ARGB32);
+    botImg.fill(Qt::transparent);
+    {
+        QPainter p(&botImg);
+        renderer.render(&p, QStringLiteral("header-bottom"), QRectF(0, 0, 32, 6));
+    }
+    const QColor trackBottomPx = botImg.pixelColor(16, 5);
+    QVERIFY2(trackBottomPx.alpha() >= 25 && trackBottomPx.alpha() <= 50,
+             qPrintable(QStringLiteral("Unexpected track bottom alpha: %1").arg(trackBottomPx.alpha())));
+    QVERIFY2(trackBottomPx.red() > 200, qPrintable(QStringLiteral("Track bottom pixel not bright: r=%1").arg(trackBottomPx.red())));
+#endif
 }
 
 QTEST_MAIN(PlasmaThemeHelperTest)
