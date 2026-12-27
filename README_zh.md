@@ -16,6 +16,7 @@
   - **双态自适应不透明度切换**：支持无窗口最大化时使用较通透的高斯模糊，有窗口最大化时自动切换为另一套不透明度（保留背景高斯模糊，或按需拉到 100% 不透明）
   - 可自由调节常态/最大化态不透明度、背景对比度增强，以及可选的 KWin 全局模糊强度（1–15）快捷滑块
   - **严格主题隔离**：所有覆写仅写入 `~/.local/share/plasma/desktoptheme/darkly-rim/`，切换到 Breeze、原版 `Darkly` 或其他任何 Plasma 主题时零污染
+- **Plasma 通知栏与弹窗顶/底栏视觉增强（`plasmoidheading.svg`）**：补全原生 `PlasmoidHeading` 主题素材，为通知弹窗与系统托盘提供柔和玻璃渐变顶栏及 **2px 凹槽进度底轨**（正好承接通知的蓝色倒计时条，无进度条或倒计时快结束时也不再空旷），并配套带 1px 细分割线的镜像底栏以统一开始菜单、状态与通知等弹窗观感。
 - **常态极细窗口轮廓**：基于 KWin 原生 GPU 加速的 `KDecoration3::BorderOutline` 绘制，即使窗口设为「无边框」也能完美贴合圆角，并自动适配窗口聚焦状态与屏幕贴边/平铺。
 - **标题栏按钮悬停联动变色**：鼠标移到关闭、最大化、最小化按钮上时，窗口外圈轮廓会同步 Darkly 按钮自身的 `InOutQuad` 缓动曲线与动画时长，平滑过渡颜色与粗细；在按钮之间直接滑动时也会无缝过渡，不闪烁不回弹。
   | 按钮 | 默认悬停边框颜色 |
@@ -41,7 +42,11 @@
 
 ## 安装方式
 
-### Arch Linux / CachyOS 等 Arch 系发行版（推荐）
+### 预编译安装包（GitHub Releases）
+
+可在 **[Releases](https://github.com/Bunny-H/Darkly-rim/releases)** 页面直接下载由 GitHub Actions 在各发行版原生容器中构建的 Qt6 安装包，涵盖 **Arch Linux**（`.pkg.tar.zst`）、**Fedora**（`.rpm`）、**openSUSE Tumbleweed**（`.rpm`）、**Debian**（`.deb`）与 **Ubuntu / Kubuntu**（`.deb`）。
+
+### Arch Linux / CachyOS 等 Arch 系发行版（源码构建）
 
 仓库内置了 [`arch/PKGBUILD`](arch/PKGBUILD)，包名为 `darkly-rim-git`，已解除与原版 `darkly` 的包冲突，可与原版并存安装：
 
@@ -93,7 +98,7 @@ sudo cmake --install build
 git remote add upstream https://github.com/Bali10050/Darkly.git
 git fetch upstream
 git merge upstream/main
-cd arch && makepkg -si
+cd arch && makepkg -Csfi
 ```
 
 ---

@@ -16,6 +16,7 @@ English | [简体中文](README_zh.md)
   - **Adaptive maximized opacity**: set a lighter translucent Gaussian blur when no window is maximized, and automatically switch to a separate opacity (still keeping Gaussian blur behind, or 100% opaque if desired) when a window is maximized
   - Adjustable normal opacity, maximized opacity, Plasma background contrast effect, and an opt-in KWin global blur strength (`1–15`) slider
   - **Zero theme pollution**: overrides are written strictly under `~/.local/share/plasma/desktoptheme/darkly-rim/` and never affect Breeze, upstream `Darkly`, or any other Plasma theme
+- **Refined Plasma Notification & Popup Headers (`plasmoidheading.svg`)**: Includes a native `PlasmoidHeading` theme graphic with a soft top-down glass highlight gradient and a **2px recessed track** directly behind Plasma's notification timeout progress bar — keeping both timed and resident/no-progress notifications visually balanced — along with a mirrored footer bar and 1px divider for the Start Menu (Kickoff), System Tray, and other Plasma popups.
 - **Subtle Base Window Outline**: Draws a clean, GPU-accelerated rounded outline around windows via KWin's native `KDecoration3::BorderOutline` API (works even with **No Borders** enabled, and adapts cleanly to window focus, rounded corners, and tiled screen edges).
 - **Smooth Hover-Colorized Rim**: Hovering over the titlebar control buttons smoothly transitions the outline's color and thickness using Darkly's own `InOutQuad` animation curve and duration — including seamless mid-animation transitions when sliding directly between buttons.
   | Button | Default Hover Color |
@@ -41,7 +42,11 @@ English | [简体中文](README_zh.md)
 
 ## Installation
 
-### Arch Linux / CachyOS / Arch-based (Recommended)
+### Pre-built Packages (GitHub Releases)
+
+Automated Qt6 packages for **Arch Linux** (`.pkg.tar.zst`), **Fedora** (`.rpm`), **openSUSE Tumbleweed** (`.rpm`), **Debian** (`.deb`), and **Ubuntu / Kubuntu** (`.deb`) are available on the **[Releases](https://github.com/Bunny-H/Darkly-rim/releases)** page.
+
+### Arch Linux / CachyOS / Arch-based (Build from Source)
 
 A ready-to-use `PKGBUILD` is included under [`arch/`](arch/PKGBUILD). It installs as `darkly-rim-git` and coexists cleanly alongside upstream `darkly` without package conflicts:
 
@@ -93,7 +98,7 @@ sudo cmake --install build
 git remote add upstream https://github.com/Bali10050/Darkly.git
 git fetch upstream
 git merge upstream/main
-cd arch && makepkg -si
+cd arch && makepkg -Csfi
 ```
 
 ---
