@@ -2,8 +2,20 @@
     "KPlugin": {
         "Category": "Appearance",
         "Description": "Makes the floating titlebar option in Darkly-rim work in newer Plasma versions",
+        "Description[de]": "Ermöglicht die Option „Schwebende Titelleiste“ in Darkly-rim in neueren Plasma-Versionen",
+        "Description[fr]": "Permet à l’option de barre de titre flottante de Darkly-rim de fonctionner dans les versions récentes de Plasma",
+        "Description[ja]": "新しい Plasma バージョンで Darkly-rim のフローティングタイトルバーオプションを機能させます",
+        "Description[ko]": "최신 Plasma 버전에서 Darkly-rim의 부동 제목 표시줄 옵션이 작동하도록 합니다",
+        "Description[zh_CN]": "使 Darkly-rim 的浮动标题栏选项在较新的 Plasma 版本中正常工作",
+        "Description[zh_TW]": "讓 Darkly-rim 的浮動標題列選項在較新的 Plasma 版本中正常運作",
         "EnabledByDefault": true,
         "License": "GPL",
-        "Name": "Darkly-rim Floating Titlebar"
+        "Name": "Darkly-rim Floating Titlebar",
+        "Name[de]": "Darkly-rim Schwebende Titelleiste",
+        "Name[fr]": "Darkly-rim Barre de titre flottante",
+        "Name[ja]": "Darkly-rim フローティングタイトルバー",
+        "Name[ko]": "Darkly-rim 부동 제목 표시줄",
+        "Name[zh_CN]": "Darkly-rim 浮动标题栏",
+        "Name[zh_TW]": "Darkly-rim 浮動標題列"
     }
 }

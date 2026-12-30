@@ -49,6 +49,12 @@
         "Description[zh_TW]": "變更元件外觀",
         "Icon": "preferences-desktop-theme",
         "Name": "Darkly-rim: Widget Style",
+        "Name[de]": "Darkly-rim: Bedienelemente-Stil",
+        "Name[fr]": "Darkly-rim : Style des composants graphiques",
+        "Name[ja]": "Darkly-rim: ウィジェットスタイル",
+        "Name[ko]": "Darkly-rim: 위젯 스타일",
+        "Name[zh_CN]": "Darkly-rim: 窗口部件样式",
+        "Name[zh_TW]": "Darkly-rim: 元件樣式",
         "ServiceTypes": [
             "KCModule"
         ]
