@@ -47,9 +47,15 @@ if(BUILD_RPMS)
     set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}.x86_64.rpm")
     set(CPACK_RPM_PACKAGE_LICENSE "GPL-2.0-or-later")
     set(CPACK_RPM_PACKAGE_AUTOREQPROV ON)
+    # openSUSE adds a dependency for each import of a QML file, but this module only exists in the resources of the QQC2 style
+    set(CPACK_RPM_SPEC_MORE_DEFINE "%define __requires_exclude org.kde.darklyrim.originals")
     set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
+        "/usr/lib64/cmake"
         "/usr/lib64/qt6"
         "/usr/lib64/qt6/plugins"
+        "/usr/lib64/qt6/plugins/kf6"
+        "/usr/lib64/qt6/plugins/kf6/kirigami"
+        "/usr/lib64/qt6/plugins/kf6/kirigami/platform"
         "/usr/lib64/qt6/plugins/styles"
         "/usr/lib64/qt6/plugins/kstyle_config"
         "/usr/lib64/qt6/plugins/kwin"
@@ -57,6 +63,11 @@ if(BUILD_RPMS)
         "/usr/lib64/qt6/plugins/kwin/effects/plugins"
         "/usr/lib64/qt6/plugins/org.kde.kdecoration3"
         "/usr/lib64/qt6/plugins/org.kde.kdecoration3.kcm"
+        "/usr/lib64/qt6/qml"
+        "/usr/lib64/qt6/qml/org"
+        "/usr/lib64/qt6/qml/org/kde"
+        "/usr/lib64/qt6/qml/org/kde/kirigami"
+        "/usr/lib64/qt6/qml/org/kde/kirigami/styles"
         "/usr/share/applications"
         "/usr/share/color-schemes"
         "/usr/share/icons"

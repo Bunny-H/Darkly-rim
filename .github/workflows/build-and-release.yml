@@ -37,7 +37,7 @@ jobs:
           pacman -Syu --noconfirm
           pacman -S --noconfirm --needed base-devel git cmake extra-cmake-modules \
             kdecoration qt6-declarative kcoreaddons kcmutils kcolorscheme kconfig \
-            kguiaddons kiconthemes kwindowsystem frameworkintegration libplasma \
+            kguiaddons kiconthemes kwindowsystem frameworkintegration kirigami libplasma \
             kwin vulkan-headers
       - uses: actions/checkout@v4
         with:
@@ -119,6 +119,7 @@ jobs:
               kf6-ki18n-devel kf6-kiconthemes-devel kf6-kwindowsystem-devel \
               kf6-kirigami-devel kf6-kcmutils-devel kf6-frameworkintegration-devel \
               libplasma6-devel qt6-base-devel qt6-declarative-devel qt6-quickwidgets-devel \
+              qt6-quickcontrols2-devel qt6-quicktemplates2-devel \
               kwin6-devel libdrm-devel libepoxy-devel vulkan-devel wayland-devel && break
             if [ "$attempt" -eq 3 ]; then exit 1; fi
             echo "zypper attempt $attempt failed, retrying in 10s..."

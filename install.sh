@@ -74,6 +74,21 @@ remove_qt6_files() {
         "/usr/lib/cmake/DarklyRim"
         "/usr/share/color-schemes/${_PROJECT}.colors"
         "/usr/share/plasma/desktoptheme/${PROJECT}"
+        "/usr/lib64/qt6/qml/org/kde/darklyrim"
+        "/usr/lib/qt6/qml/org/kde/darklyrim"
+        "/usr/lib/x86_64-linux-gnu/qt6/qml/org/kde/darklyrim"
+        "/usr/lib64/qt6/qml/org/kde/kirigami/styles/org.kde.darklyrim"
+        "/usr/lib/qt6/qml/org/kde/kirigami/styles/org.kde.darklyrim"
+        "/usr/lib/x86_64-linux-gnu/qt6/qml/org/kde/kirigami/styles/org.kde.darklyrim"
+        "/usr/lib64/qt6/plugins/kf6/kirigami/platform/org.kde.darklyrim.so*"
+        "/usr/lib/qt6/plugins/kf6/kirigami/platform/org.kde.darklyrim.so*"
+        "/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kirigami/platform/org.kde.darklyrim.so*"
+        "/usr/lib64/qt6/plugins/${PROJECT}"
+        "/usr/lib/qt6/plugins/${PROJECT}"
+        "/usr/lib/x86_64-linux-gnu/qt6/plugins/${PROJECT}"
+        "/usr/lib64/cmake/QQC2DarklyRimStyle"
+        "/usr/lib/cmake/QQC2DarklyRimStyle"
+        "/usr/lib/x86_64-linux-gnu/cmake/QQC2DarklyRimStyle"
     )
 
     for f in "${files[@]}"; do

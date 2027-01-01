@@ -18,6 +18,7 @@ depends=(
     'kiconthemes'
     'kwindowsystem'
     'frameworkintegration'
+    'kirigami'
     'libplasma'
 )
 makedepends=('cmake' 'extra-cmake-modules' 'git' 'kwin' 'vulkan-headers')

@@ -26,3 +26,12 @@ rm -rf /usr/lib64/cmake/DarklyRim
 rm -rf /usr/share/plasma/desktoptheme/darkly-rim
 rm -f /usr/share/locale/*/LC_MESSAGES/darkly_rim_style_config.mo
 rm -f /usr/share/locale/*/LC_MESSAGES/darkly_rim_kwin_deco.mo
+
+# style for Qt Quick Controls
+for lib in /usr/lib /usr/lib64 /usr/lib/x86_64-linux-gnu; do
+    rm -rf ${lib}/qt6/qml/org/kde/darklyrim
+    rm -rf ${lib}/qt6/qml/org/kde/kirigami/styles/org.kde.darklyrim
+    rm -rf ${lib}/qt6/plugins/kf6/kirigami/platform/org.kde.darklyrim.so*
+    rm -rf ${lib}/qt6/plugins/darkly-rim
+    rm -rf ${lib}/cmake/QQC2DarklyRimStyle
+done
